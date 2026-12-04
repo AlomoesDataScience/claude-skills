@@ -67,6 +67,9 @@ Run Python with `python3 -I` (system Python with PIL only; no pip).
 - Items are ranked in the **dom6-items** skill, which reuses this model.
 - Earth- and Nature-path spells in `castable.md` are the god's (E5 N5), who is dormant until about turns 10-13.
 
+- **Rank by function across all schools**, unless the user names a school (his correction: "I meant summoning spells... and
+  damaging/killing spells"; memory `dom6-spells-project`).
+
 ## Standards (audit 2026-11-03)
 - **Modded games:** numbers here are vanilla - check the mod first (dom6-scbm for SCBM; mod-docs).
 

@@ -115,6 +115,12 @@ the class before its first dot; wmctrl shows `MapNuke.x86_64.MapNuke.x86_64`).
   `<name>_forest.tga`, `_waste _farm _swamp _highland _plain _kelp _water`, a `w` suffix for
   winter, `<name>_winter.tga` the default winter look; plane looks `<name>_plane2_forest.tga`.
 
+## the user's map style (2026-10-29, memory `dom6-map-making`)
+- Province names black: `#maptextcol 0.0 0.0 0.0 1.0` (grey was hard to read). `#nonamefilter` when the picture prints names.
+- Several terrain types per province wherever it fits (forest+highland, swamp+forest): "go nuts".
+- Provinces come from the picture's named locations, broken up to standard size, terrain themed by their surroundings;
+  each city gets a symbol.
+
 ## What a MapNuke export looks like (ClaudeTest, 3 players, MA)
 
 64 provinces on a 2048x1280 wraparound map, 21 provinces per player, 192 borders (11 mountain

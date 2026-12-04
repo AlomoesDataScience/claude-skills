@@ -1,6 +1,6 @@
 ---
 name: unload
-description: "Unload context: write a hand-off file, then clear or compact; find old context again with recall. Use when a task ends, context passes about 100k, before switching projects, or the user says unload or clear."
+description: "Unload context: write a hand-off file, then clear or compact; find old context again with recall. Use when context nears compaction (window auto), before switching projects, or the user says unload or clear."
 keywords: "safely, state, next, steps, files, read, stretch, starts, small, without, loading, games, hand, off"
 ---
 

@@ -71,6 +71,12 @@ dumppass.py extract OUT PARTFILE      # retune dump-rules.json on a kept part, n
 ```
 Reading the dump: `scripts/dumpget.py DUMP --find REGEX` lists titles. `dumpget.py DUMP OUTDIR "Title" ...` writes
 whole articles as `.wiki`, following redirects, with no requests (about 1 minute per call, so batch titles).
+Reading many saved articles cheaply: `scripts/wikisec.py FILE.wiki... --sections REGEX --skip REGEX --per N --cap N --out F`
+gives the lead plus the matching sections, markup stripped, capped (cliff notes; 2026-12-02 staff heads). Then grep
+`-oiP ".{0,200}(KEY).{0,200}"` per article for the lines that matter: the section caps cut before the useful sentence.
+New titles while a pull runs: put them all in ONE later call (then `mv` to their folders), never chained background
+jobs with `while pgrep -f 'dumpget...'` waits: each job's wrapper shell holds the pattern in its own command line, so
+the waits match each other and deadlock (2026-12-02: three pulls sat 27 minutes doing nothing).
 
 ## Order of sources (gentlest first)
 

@@ -24,6 +24,10 @@ equipment, all that needs to be maintained and such by actual processes". The de
 5. **Check by loss per sortie,** not raw totals. The Citadel bands are in `Kursk pass targets.md` (VVS 4.95%,
    Luftwaffe 0.709%, day 1 losses 176:26).
 
+6. **Air's purpose** (the user 2026-12-01): "they didn't actually focus on killing tanks, but killing communications and
+   command and logistics interdiction. HQs weren't absolutely a target, but they were on the list for disruption."
+   Facts and the open conflict with the Gemini shares: `Kursk 1943.md`, "Artillery calls, signals and HQs as targets".
+
 ## Status / open
 - To check: the Luftflotte 4 commanders, the 1st, 15th and 5th Air Armies for Kutuzov, and which Flakpanzers
   existed in July 1943. Sortie timelines need Bergström. The wiki gives only daily totals.

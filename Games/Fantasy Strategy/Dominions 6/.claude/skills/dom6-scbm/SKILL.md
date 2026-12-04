@@ -36,6 +36,11 @@ the game screen > `SCBMv1.13.dm` (the block for that object: `#selectspell`, `#s
 - `tirnanog.md`: The user's MP game - decisions, Ghost Moose, Troban battles, Dagda's spell picks.
 - Game records (map, provinces, battle GIFs) stay in the Dominions folder's `plans/tirnanog-scbm*`.
 
+## Before quoting a number
+Grep `Games/Fantasy Strategy/Dominions 6/SCBMv1.13/SCBMv1.13.dm` for the #selectspell / #selectmonster block first, then
+the manual, then the wiki. The user 2026-11-03: "oh contrar, this is scbm mod" (Destruction is E2 here, E3 in vanilla; Armor of
+Achilles, Shrink and AI cast weights differ too). Source: memory `scbm-check-mod-first`.
+
 ## A new SCBM version
 1. `python3 -I ../dom6-modinspector/scripts/inspect_mod.py ~/.dominions6/mods/<new>/<new>.dm --out data/inspector`
    (move the old folder to `data/inspector-1.13` first if the game still runs the old version).

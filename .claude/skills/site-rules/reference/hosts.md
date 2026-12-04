@@ -8,7 +8,8 @@ Part of the site-rules skill; SKILL.md links here.
 - NuGet's package API, used only through `dotnet restore` / `dotnet add package` (its own client, the
   intended route). Allowed: no robots.txt (`robots/api.nuget.org-2026-11-16-404.txt`). Packages are
   pulled once into ~/.nuget/packages and then come from the cache. Only packages the user has seen named
-  (4X engine renderer test, plan step 18: Silk.NET.OpenGL, Raylib-cs). No scraping of nuget.org pages.
+  (4X engine renderer test, plan step 18: Silk.NET.OpenGL, Raylib-cs; 2026-11-30, for a Mac build:
+  Microsoft.NETCore.App.Runtime and .Host for osx-arm64 and osx-x64, 10.0.15). No scraping of nuget.org pages.
 
 ### github.com / api.github.com (robots.txt 2026-11-16; api: 404, none)
 - github.com robots.txt (`robots/github.com-2026-11-16.txt`): repo pages and blobs are allowed for `*`.
@@ -79,6 +80,12 @@ Part of the site-rules skill; SKILL.md links here.
   Sitemap `/sitemap.xml` lists posts. The user's link (Peter Samsonov's blog, Soviet archive documents and trials).
   Not pulled yet. Use textpull one post at a time, --pause 4, and never fetch the search pages. State facts in our
   own words and cite the post.
+
+### niehorster.org (robots.txt 2026-12-02)
+- Allowed: `User-agent: * / Allow: /` (`robots/niehorster.org-2026-12-02.txt`); no Crawl-delay, no bots named, no collisions.
+  Leo Niehorster's site: the German WWII Organizational Series index (`/011_germany/books_gwwii/index_vols.htm`) and his
+  OOB pages. The user gave the link 2026-12-02. A one-man private site: one page at a time, --pause 4 or more; the books are his
+  work: read for facts, cite, never redistribute (license-check).
 
 ### dupuyinstitute.org (robots.txt 2026-11-24)
 - Allowed: WordPress default, denies only `/wp-admin/` and `/stats/` (`robots/dupuyinstitute.org-2026-11-24.txt`);
@@ -185,3 +192,8 @@ Part of the site-rules skill; SKILL.md links here.
   - Contact: an email, a website, or `<project>; User:<name>`. Put "bot" in the name of an automated client.
   - Name the task or script; never copy a browser's UA or send a generic one (curl, python-urllib).
   - A missing or generic UA can get a 403, and clients that ignore the policy may be blocked.
+
+- **www.museumalkmaar40-45.nl** (robots.txt 2026-12-02: 404, none; the 404 page saved as `robots/www.museumalkmaar40-45.nl-2026-12-02.404.html`).
+  Museum Alkmaar '40-'45, a Dutch WW2 museum on Google Sites; catalogue of German manuals (H.Dv., D., M.Dv., L.Dv. ...) by number,
+  title and edition date. Allowed (no rules). Wayback copies exist (2026-09-22): use those first. One page at a time, the user's request
+  only. Catalogue text only (titles, dates); no scans linked from the 209-249 page.

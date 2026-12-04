@@ -28,6 +28,15 @@ facts stay in the files they name. Don't copy facts into skills.
   `python3 -I .claude/skills/wiki-scout/scripts/dumpget.py Theory/Sources/Wikipedia/enwiki-dump --find REGEX`,
   then `... dumpget.py DUMP OUTDIR "Title" "Title"`. One call is about 1 minute, so batch the titles. For battle
   work, put the articles in the battle's `sources/` folder.
+- **Equipment by nation** (the user 2026-12-02: "look at the big articles containing all the ww2 equipment ... they give you all
+  the names"): the list articles (List of German military equipment of World War II, List of Soviet Union military equipment of
+  World War II, List of World War II infantry weapons, ...) are the index. `scripts/listnames.py LIST.wiki [--sections REGEX]`
+  gives the names per section; pull those with dumpget; `scripts/infobox.py DIR` reads each infobox (service, numbers, calibre,
+  rate, range, feed, weight). Date every item against the scenario. Kursk: `kursk/infantry-gear.md`.
+- **Order-of-battle charts** (niehorster.org style pictures): `scripts/symread.py CHART.gif ... --json OUT` reads unit
+  boxes, size marks (echelon), HQ bars, the label beside each box, commanders under top boxes, parents traced along the
+  lines, and a fingerprint of the symbol inside (same symbol = same fingerprint). Kursk: 123 charts read into
+  `kursk/sources/niehorster/oob_*/units.json` (2026-12-02). `scripts/symkey.py` builds the symbol key from the PDF key pages.
 - **Manuals shelf:** `Theory/Sources/Military Theory/` (military-theory skill). WW2-era: the Handbook on Japanese
   Military Forces, 1942 and 1944 (US War Department), and Svechin's *Strategy* (1927, the pre-war Soviet
   base). Later works used as background only: FM 100-2-1 (1984 Soviet army), the CIA report, Sustainment.
@@ -46,6 +55,8 @@ facts stay in the files they name. Don't copy facts into skills.
    - Update, the user 2026-11-24: "I think all the stuff gemini is posting is generally fine for our use." Gemini
      figures may stand as working numbers, tagged "Gemini (the user 2026-11-24: fine for our use)", ranked under any
      source we hold, and checked against a book before release.
+   - Eyewitness quotes from Gemini (the user 2026-12-02: "we're going to use it as a vibes thing"): the feel only (how a
+     barrage looks and what it does to men), never a number or time; Gemini invents names and quotes (Kursk: "Scharff").
 4. **Web:** site-rules first for any new host, one request at a time, and the user sees every call.
    tanks-encyclopedia.com is never fetched. Wayback first. Text only, in our own words.
 5. Every claim taken into a design gets a **Fails when** (`failure-clauses-rule`).

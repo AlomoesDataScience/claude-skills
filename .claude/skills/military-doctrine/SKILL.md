@@ -120,6 +120,10 @@ engagement area (where you mean to kill them), trigger lines.
   attacker can no longer continue - plan the switch to defense before it, not after [3-64].
 - The convergence of friendly forces at the decisive point is the riskiest moment [3-53].
 
+## the user's terms are broader
+The user 2026-11-02: "My screen is broader, this is US military doctrine, it is necessarily less broad, because they have more
+roles." Keep his term (screen); use the doctrine name (screen / guard / cover) to say which kind.
+
 ## Mapping to games (examples)
 - Field of Glory II: line infantry = fixing force; knights = enveloping force or reserve; light
   horse / light foot = the user's screen (doctrine: guard or screen by how much they fight);

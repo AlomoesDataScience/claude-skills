@@ -33,6 +33,15 @@ times its size. **Quality first**: when a rule would make me guess, take the big
 - **Write big files with a script or a template on disk**, not pasted through Write when avoidable; never
   read a file back just to check a write.
 
+## Reading code (the user 2026-12-01: "compaction is thrashing ... ideally we have a way to make that cheaper")
+Measured that day: file reads were 94 % of tool result text, 59 % of it from files read again after a compaction.
+1. **By method, not by line range**: `peek FOLDER Method1 Method2` (several per call). Comments are dropped (36 % of
+   Sim/Tactical, 52 % of Riders.cs); `--comments` when the old code or the user's quote is the point.
+2. **Read once, keep a card**: the snippets to change and the design go to `plans/code-cards/<task>.md`, named in
+   WORKING.md. After a compaction read the card, not the code.
+3. **Write in the stretch that read it.** Reading again without having written = stop, make the card, write.
+4. A result over ~150 lines needs a reason. Fails when the bug is in a comment or between methods: read the raw range.
+
 ## When a call errors (failure protocol, the user 2026-11-16)
 Origin: the Skill tool said "Unknown skill: engine4x-dev" and Claude retried the same call six times over the
 session, with two spellings. The user: "consider failure protocols for if there's an error."
@@ -54,6 +63,7 @@ session, with two spellings. The user: "consider failure protocols for if there'
 | `q CMD` | any command with unknown or long output: full output to ~/.cache/q/*.log, prints exit code, line count, first 12 + last 8 lines (`-n/-t/-w` to change); then `grep PAT LOG` / `sed -n A,Bp LOG` |
 | `g PATTERN [PATH] [-m 3] [-T 40] [-i]` | `grep -rn`: matches per file, then capped lines |
 | `peek FILE` / `peek FILE HEADING words` / `peek FILE 120:160` | `cat` or reading a whole file: outline, one section, or a range |
+| `peek FILE.cs` / `peek FILE.cs\|FOLDER METHOD ...` | `sed -n A,Bp File.cs`: outline, or those methods without comments |
 | `bgp ...` `ho ...` `ctxa` `skl ...` | `python3 -I "/home/.../game-ui/scripts/bgplay.py" ...` etc. (handoff, context-audit, skills-manager) |
 - **Commands short**: a reusable analysis goes into a script on disk ONCE (in the skill it belongs to), then
   is called with arguments - no 60-line heredoc Python per question (inline scripts were 2.5 M tokens).
@@ -65,7 +75,10 @@ session, with two spellings. The user: "consider failure protocols for if there'
 - Durable facts go to their home (skill, memory, plan file) at once - then they don't need to stay in context.
 
 ## Task ends
-- Finished a task or past ~100k context: **unload** (hand-off file, then the user clears).
+- Switching projects, near the compaction point, or the user asks: **unload** (hand-off file, then the user clears).
+  autoCompactWindow is "auto" (seen 2026-12-02 in ~/.claude/settings.json), so there is no fixed 250k or 150k
+  limit to count from; the old "~100k" rule was for the 150k limit. Don't ask for a clear at every task end: The user
+  2026-12-02, after two early asks in a fresh session: "didn't we just clear? I think you have a stale in your documentation."
 
 ## Measure
 `python3 -I .claude/skills/context-hygiene/scripts/verify.py` - checks the whole context system (settings, hooks,

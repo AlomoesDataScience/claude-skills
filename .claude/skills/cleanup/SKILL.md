@@ -23,6 +23,7 @@ them for review and retrieval of useful data." Widened from source-triage (one g
 5. **Emptying a held folder is the user's call**, after he is happy nothing is missed. Claude never deletes.
 
 ## Rules
+- Catalogue only inside the workspace; folders outside it are off limits (the user 2026-11-15, library-intake step 0).
 - Nothing leaves its place without a tick; nothing is deleted by Claude at all.
 - Catalogue lines are data - read the summary and sections, not the whole file (it can be long).
 - Record the outcome (what was held, what was filed) in the catalogue's Status line (doc-standards).

@@ -6,6 +6,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | Skill | From | What it is |
 |---|---|---|
 | abc-notation | generic | ABC music notation: read and write tunes as plain text (header fields, notes, lengths, chords, voices, MIDI programs) and check bar lengths with abccheck.py. |
+| agent-standards | generic | Standards for running Claude subagents with Claude as coordinator: when to spawn, briefs, isolation, one writer per file, shared-machine etiquette, reviewing reports, the defined agents (doc-checker). |
 | archive-curator | generic | Turn archived Claude Code sessions into lasting knowledge (skill edits, new skills, memory, BACKLOG, plans) and track which sessions are done with curate.py. |
 | army-log | generic | Read and log both armies every wargame turn (one CSV per side), then evaluate losses, cohesion, combat power and force ratios with armylog.py. |
 | balance-of-power-method | generic | Crawford's Balance of Power reasoning as our design method: outline every model, few quantities with named causes, pressures not scripts, judge by the record (import = stake x care). |
@@ -13,11 +14,13 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | borrow-from-games | generic | Use every learned game as a parts bin for designing ours: a systems taxonomy, borrow.py catalogue and search. |
 | chat-review | generic | Review past Claude Code sessions without loading raw transcripts: chatreview.py makes a short digest, then summarise it or mine it for lessons and new skills. |
 | check-skills | generic | Check which skills a task needs and load all that fit, via the hook's hints, checkskills.py and the routing INDEX.md. |
+| churn-fix | generic | Find and fix churn in .NET code: churn vs leak vs CPU hotspot, garbage per step, probe by part, kept buffers, same-run check, churnscan.py. |
 | cleanup | generic | Cleanup pipeline: cleanup.py catalogues a folder's clutter (duplicates, installers, archives, caches, temp, empty, loose files) for the user to tick; ticked items move to a reversible holding folder. |
 | combat-models | generic | Combat models for playing and designing games: Hughes' salvo model, Lanchester's laws, Helmbold, with combat.py. |
 | compaction-review | generic | Review right after a context compaction or summary: reload skills, re-read plans and the project doc, read the user's own words (userwords.py, queued messages too), fix gaps, then act. |
 | context-audit | generic | Measure where Claude Code's context and usage go from the session transcripts (ctxaudit.py): requests, context size, compactions, tokens by source. |
 | context-hygiene | generic | Working rules that keep context small: OCR over screenshots, crops, batched calls, capped outputs, sections not whole files. |
+| counterfactual-testing | generic | Prove a simulation is built right with what-if checks: change one cause, name the direction before running, symmetry first, a list per system phrased by mechanism. |
 | delegate | generic | Acting as the user's delegate when he hands over control: mission command, self-review checklist, certainty test, decision log, hand-back. |
 | dice-math | generic | Exact dice odds for any game with dice.py: sums, keep-highest, exploding and open-ended dice, re-rolls, opposed rolls, chance to hit a target. |
 | discord-logs | generic | Read the user's Discord history from Discord's data export zip into per-channel logs and a searchable database (discordlogs.py). |
@@ -71,6 +74,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | war-concepts | generic | Glossary of war concepts for games, triaged from Wikipedia's war index into what matters for play and design. |
 | war-language | generic | Translate a game's situation up into military terms (METT-TC, SALUTE, mission, intent), reason there, and back down into orders. |
 | wiki-scout | generic | Find and pull wikis, manuals and docs for a game or franchise as safe text (Wayback first) with scout.py. |
+| worker-merge | generic | Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files, three-way merge (wmerge.py), the problems log. |
 | write-skill | generic | How to write or rewrite a skill so it passes the checker and gets used: format, budgets, keywords, layout, where it goes. |
 | ww2 | generic | Hub for Second World War knowledge: where our WW2 sources, data and docs live, pulling more from the local Wikipedia dump, source grades, the nation rule. |
 | ww2-air | generic | WW2 air war as we model it: air armies, Luftflotten, airfields as places, aircraft as counts, the sortie cycle, ground attack, Flak, maintenance, losses per sortie. |

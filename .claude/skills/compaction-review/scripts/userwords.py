@@ -17,6 +17,9 @@ import glob, gzip, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 SKIP = ("<", "This session is being continued", "Base directory for this skill", "Permission granted",
         "(Re-invocation", "Caveat:", "[Request interrupted")
+# 2026-12-01: the harness line for a skill called again is not the user's (it showed up as his words); matched whole, so a
+# message of his that only starts with "Skill /" is kept
+HARNESS = re.compile(r"Skill /\S+ was loaded earlier \(see the invoked-skills reminder above\); this is a NEW invocation")
 
 
 def find(sess):
@@ -49,7 +52,9 @@ def words(path):
                 continue
             t, ts = d.get("type"), d.get("timestamp", "")
             if t == "user" and isinstance(d.get("message"), dict):
-                yield ts, False, text_of(d["message"].get("content")).strip()
+                txt = text_of(d["message"].get("content")).strip()
+                if not HARNESS.match(txt):
+                    yield ts, False, txt
             elif t == "queue-operation" and d.get("operation") == "enqueue" and isinstance(d.get("content"), str):
                 yield ts, True, d["content"].strip()
 

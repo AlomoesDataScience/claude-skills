@@ -98,3 +98,4 @@ beside `OPTIONS.TXT` (a dated backup copy next to it).
 
 ## Related skills
 game-ui (bgplay, input), map-camera (camera controls once running), manual-first (UI pages), learn-to-play, learn-to-mod (loading mods), install-windows-games
+churn-fix (lag in our own code: churn, leaks, slow steps).

@@ -20,16 +20,16 @@ On Windows:
 |---|---|---|---|---|
 | Claude Code | Claude Code for Windows | PowerShell: `irm https://claude.ai/install.ps1 \| iex` (needs Git for Windows) | native, or inside WSL2 | everything |
 | Python 3.10+ | Python 3.12 | `winget install Python.Python.3.12` | scripts are run as `python -I script.py` instead of `python3 -I` | everything |
-| git | Git for Windows | `winget install Git.Git` | also brings bash and `file` | dom6-inspector, dom6-pretender, skills-manager |
+| git | Git for Windows | `winget install Git.Git` | also brings bash and `file` | dom6-inspector, dom6-pretender, skills-manager, worker-merge |
 
 ## Python packages
 
 | Linux | Windows equivalent | Install | Notes | Used by |
 |---|---|---|---|---|
-| Pillow (PIL) | Pillow | `pip install pillow` | ImageGrab works natively on Windows | context-audit, dom6-battle-view, dom6-knowledge, dom6-map, dom6-maps, dom6-nations, dom6-pretender-ingame, dom6-sprites +10 more |
+| Pillow (PIL) | Pillow | `pip install pillow` | ImageGrab works natively on Windows | context-audit, dom6-battle-view, dom6-knowledge, dom6-map, dom6-maps, dom6-nations, dom6-pretender-ingame, dom6-sprites +11 more |
 | Requests | Requests | `pip install requests` | only wiki-scout's wdpull.py | wiki-scout |
-| NumPy | NumPy | `pip install numpy` | - | dom6-battle-view, dom6-map, fog2m-guide, game-ui, map-camera, map-measure, photo-map, video-watch |
-| OpenCV | OpenCV | `pip install opencv-python` | - | dom6-battle-view, map-measure |
+| NumPy | NumPy | `pip install numpy` | - | dom6-battle-view, dom6-map, fog2m-guide, game-ui, map-camera, map-measure, photo-map, video-watch +1 more |
+| OpenCV | OpenCV | `pip install opencv-python` | - | dom6-battle-view, map-measure, ww2 |
 | faster-whisper | faster-whisper | `pip install faster-whisper` | optional | video-watch |
 | PyYAML | PyYAML | `pip install pyyaml` | optional | context-hygiene, skills-manager |
 
@@ -39,14 +39,14 @@ On Windows:
 |---|---|---|---|---|
 | curl | curl | built into Windows 10/11 (`curl.exe`) | - | game-sources, game-ui, skills-manager, war-concepts, wiki-scout |
 | file | file (Git for Windows) | comes with Git for Windows (`usr/bin/file.exe`) | - | wiki-scout |
-| poppler-utils (pdftotext, pdfinfo, pdftoppm, pdftohtml) | Poppler for Windows | `scoop install poppler` (or the poppler-windows release zip, bin/ on PATH) | - | dom6-mechanics, dom6-modding, game-sources, game-ui, skills-manager, source-triage |
+| poppler-utils (pdftotext, pdfinfo, pdftoppm, pdftohtml) | Poppler for Windows | `scoop install poppler` (or the poppler-windows release zip, bin/ on PATH) | - | dom6-mechanics, dom6-modding, game-sources, game-ui, skills-manager, source-triage, ww2 |
 | LibreOffice (soffice) | LibreOffice | `winget install TheDocumentFoundation.LibreOffice` | add `program/` to PATH | game-sources, skills-manager |
 
 ## Seeing and driving the screen (X11)
 
 | Linux | Windows equivalent | Install | Notes | Used by |
 |---|---|---|---|---|
-| Tesseract OCR 5 | Tesseract (UB Mannheim build) | `winget install UB-Mannheim.TesseractOCR` (tick extra languages in the installer) | - | dom6-pretender-ingame, dom6-ui, game-ui, skills-manager, video-watch |
+| Tesseract OCR 5 | Tesseract (UB Mannheim build) | `winget install UB-Mannheim.TesseractOCR` (tick extra languages in the installer) | - | dom6-pretender-ingame, dom6-ui, game-ui, skills-manager, video-watch, ww2 |
 | xdotool | AutoHotkey v2 or pywinauto | `winget install AutoHotkey.AutoHotkey` / `pip install pywinauto` | game-ui's input layer must be ported | game-ui, skills-manager |
 | wmctrl, xwininfo, xprop | pywinauto / pygetwindow | `pip install pywinauto pygetwindow` | window finding must be ported | game-ui, obs-record, skills-manager, stream-panel |
 | xinput | AutoHotkey `BlockInput` | with AutoHotkey (needs admin) | locking the user's input (hand-back) | game-ui, skills-manager |
@@ -78,4 +78,10 @@ On Windows:
 The games themselves (Steam, GOG, ...) and their manuals are not included: each `<prefix>-guide`
 reads your own install and documents. dom6-inspector's data is rebuilt from your own Dominions 6 with
 its `scripts/build.py` (git + Firefox).
+
+## Not yet classified
+
+Third-party imports found in the code that this table does not list yet:
+
+- `scipy` (ww2)
 

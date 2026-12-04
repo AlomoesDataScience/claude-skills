@@ -24,7 +24,9 @@ files for terrain rules instead of reading the manual's terrain chapter.
    - otherwise write a hypothesis with its test into the guide's "Hypotheses to test" list.
 6. **When the game disagrees with the manual,** the game wins. Note it in the guide's "Game vs manual"
    list.
-7. **Not the default:** game data and script files. They're a last resort, and only to read, never to
+7. **Claims trace to a rule.** A mechanics claim needs a manual section or table. Flavour text alone: mark it as flavour or
+   don't act on it (the user 2026-11-02, after I said bowmen "panic"; memory hub `playing-method`).
+8. **Not the default:** game data and script files. They're a last resort, and only to read, never to
    change. Tell the user before relying on them.
 
 ## Order of truth

@@ -10,8 +10,8 @@ keywords: "eastern front, ostfront, great patriotic war, kursk, citadel, zitadel
 `Projects/Our Games/4x Game Engine/plans/kursk-finish.md`). Only Kursk is deep so far. Other battles start from the dump (ww2 hub).
 
 ## The method
-1. **Set up from data:** `kursk/oob.json` (fronts and armies down to corps, with commanders),
-   `kursk/equipment.json`, and reinforcements as R rows in `Kursk timeline.md`.
+1. **Set up from data:** `src/Data/tactical/kursk-oob.json` (fronts and armies down to corps, with commanders; the master since
+   2026-12-04), `src/Data/tactical/kursk-equipment.json`, and reinforcements as R rows in `Kursk timeline.md`.
 2. **Inject only what doesn't depend on the battle.** Timeline kinds are W (world), O (order), R
    (reinforcement) and B (battle). Inject W rows, R rows, and O rows that don't depend on the battle. B rows are
    for comparison only. Calling off Citadel, Roland and abandoning Kharkov must come from the command layer

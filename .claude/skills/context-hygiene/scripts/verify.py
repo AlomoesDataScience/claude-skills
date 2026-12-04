@@ -38,7 +38,9 @@ def _():
     s = json.load(open(os.path.expanduser("~/.claude/settings.json")))
     acw = [m.get("autoCompactWindow") for m in s.get("modelSettings", {}).values()]
     bad = []
-    if not acw or max(a or 10**9 for a in acw) > 150000:
+    # if not acw or max(a or 10**9 for a in acw) > 250000:  # 250000: The user 2026-12-01 (was 150000)   ... as it was
+    # "auto" (seen 2026-12-02) = Claude Code picks the window; a number must still be <= 250000
+    if not acw or any(a != "auto" and (not isinstance(a, int) or a > 250000) for a in acw):
         bad.append(f"autoCompactWindow {acw}")
     if s.get("cleanupPeriodDays", 30) < 90:
         bad.append("cleanupPeriodDays < 90")

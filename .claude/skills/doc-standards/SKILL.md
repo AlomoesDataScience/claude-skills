@@ -44,4 +44,4 @@ docs.py adr "TITLE"                new decision record
 Run `check` after any documentation sweep and at the end of a task that wrote documents.
 
 ## Related skills
-skills-manager (split, index), write-skill, unload, archive-curator, cleanup, library-intake, planning, summarize-logic (code and paper read reports).
+skills-manager (split, index), write-skill, unload, archive-curator, cleanup, library-intake, planning, summarize-logic (code and paper read reports)., agent-standards (the doc-checker agent: a read-only stale-docs audit)

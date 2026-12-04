@@ -65,7 +65,7 @@ covers the notation only. Harmony, voicing and style rules come from the user an
 - `Arrival`, `Arrival Arrangement` (3 voices), `Algorithmic Imperium` (5 voices) and `Covenent of Ash` (4 voices):
   all bars full, and the voices match.
 - `ABC Notation` (the user's): bars 28 and 52 are 3/4 in 4/4 (line 12: `[FF,C][GC][GE,]`, line 15 the same).
-  This could be a slip or meant on purpose. Ask the user before changing it. Never edit his files.
+  the user 2026-11-24: "Oh its probs stale" (an old draft). Use `Arrival` as his current work. Never edit his files.
 
 ## Status / open
 - **Playback and render: not built, and waiting on the user's go** (memory sound-and-music-plan: the Kursk demo comes

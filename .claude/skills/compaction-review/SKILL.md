@@ -24,7 +24,8 @@ saying the source is compact/clear. Do it **before** any other tool call that ch
    compaction can hit.
 1. **Say it.** One line to the user: "Compaction - reviewing before I act."
 2. **Skills.** None count as loaded. Load every skill the pending work needs (check-skills), including the
-   project's folder skills (Read their SKILL.md).
+   project's folder skills (Read the folder's `.claude/skills/INDEX.md`, then the Skill tool; if it still says
+   "Unknown skill", Read their SKILL.md: seen 2026-12-01).
 3. **The user's own words** since the last summary, or the whole day if unsure:
    `python3 -I .claude/skills/compaction-review/scripts/userwords.py SESSION --since HH:MM`.
    The session id is in the summary's transcript path. This reads queued messages too ([q]): what he typed

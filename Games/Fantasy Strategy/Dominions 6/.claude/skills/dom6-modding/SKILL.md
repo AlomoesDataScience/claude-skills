@@ -101,6 +101,11 @@ when setting stats:
   expensive in gold. Archers, by contrast, are expensive to train.
 - After a balance change, list every number that changed so the user can check it in game.
 
+- Body armour costs 2 map move per point of enc (max 6). Plate hauberk + kite shield halved combat speed, so elites use
+  enc-2 plate (2026-10-28, memory `blackmagic-faction`).
+- **Our nations' numbers** (don't reuse): 150 Excitorius (monsters 6200+, weapons 1600+, armour 600+), 151 Hittites, 152 Ananke
+  (monsters 6400-6442, weapons 1700-1712, armour 650-654, nametypes 250-251, sites 1780-1781), 153 Nethris (monsters 5600-5842, weapons 2000-2025, armour 700-711). Status and design decisions: memory `dominions-nations`.
+
 ## Reference files (read the one the step needs)
 
 | File | Holds |

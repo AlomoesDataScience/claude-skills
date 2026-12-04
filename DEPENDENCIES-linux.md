@@ -11,16 +11,16 @@ Windows: see [DEPENDENCIES-windows.md](DEPENDENCIES-windows.md).
 |---|---|---|
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` (docs.claude.com) | everything |
 | Python 3.10+ | `sudo apt install python3` | everything |
-| git | `sudo apt install git` | dom6-inspector, dom6-pretender, skills-manager |
+| git | `sudo apt install git` | dom6-inspector, dom6-pretender, skills-manager, worker-merge |
 
 ## Python packages
 
 | Dependency | Install | Used by |
 |---|---|---|
-| Pillow (PIL) | `sudo apt install python3-pil` or `pip install pillow` | context-audit, dom6-battle-view, dom6-knowledge, dom6-map, dom6-maps, dom6-nations, dom6-pretender-ingame, dom6-sprites +10 more |
+| Pillow (PIL) | `sudo apt install python3-pil` or `pip install pillow` | context-audit, dom6-battle-view, dom6-knowledge, dom6-map, dom6-maps, dom6-nations, dom6-pretender-ingame, dom6-sprites +11 more |
 | Requests | `sudo apt install python3-requests` or `pip install requests` | wiki-scout |
-| NumPy | `sudo apt install python3-numpy` | dom6-battle-view, dom6-map, fog2m-guide, game-ui, map-camera, map-measure, photo-map, video-watch |
-| OpenCV | `sudo apt install python3-opencv` | dom6-battle-view, map-measure |
+| NumPy | `sudo apt install python3-numpy` | dom6-battle-view, dom6-map, fog2m-guide, game-ui, map-camera, map-measure, photo-map, video-watch +1 more |
+| OpenCV | `sudo apt install python3-opencv` | dom6-battle-view, map-measure, ww2 |
 | faster-whisper | `pip install faster-whisper` (optional: speech to text) | video-watch |
 | PyYAML | `sudo apt install python3-yaml` (optional: verify.py YAML check) | context-hygiene, skills-manager |
 
@@ -30,14 +30,14 @@ Windows: see [DEPENDENCIES-windows.md](DEPENDENCIES-windows.md).
 |---|---|---|
 | curl | `sudo apt install curl` | game-sources, game-ui, skills-manager, war-concepts, wiki-scout |
 | file | `sudo apt install file` | wiki-scout |
-| poppler-utils (pdftotext, pdfinfo, pdftoppm, pdftohtml) | `sudo apt install poppler-utils` | dom6-mechanics, dom6-modding, game-sources, game-ui, skills-manager, source-triage |
+| poppler-utils (pdftotext, pdfinfo, pdftoppm, pdftohtml) | `sudo apt install poppler-utils` | dom6-mechanics, dom6-modding, game-sources, game-ui, skills-manager, source-triage, ww2 |
 | LibreOffice (soffice) | `sudo apt install libreoffice-core libreoffice-writer` | game-sources, skills-manager |
 
 ## Seeing and driving the screen (X11)
 
 | Dependency | Install | Used by |
 |---|---|---|
-| Tesseract OCR 5 | `sudo apt install tesseract-ocr` (+ `tesseract-ocr-jpn tesseract-ocr-jpn-vert`) or the NormCap flatpak, which bundles it | dom6-pretender-ingame, dom6-ui, game-ui, skills-manager, video-watch |
+| Tesseract OCR 5 | `sudo apt install tesseract-ocr` (+ `tesseract-ocr-jpn tesseract-ocr-jpn-vert`) or the NormCap flatpak, which bundles it | dom6-pretender-ingame, dom6-ui, game-ui, skills-manager, video-watch, ww2 |
 | xdotool | `sudo apt install xdotool` | game-ui, skills-manager |
 | wmctrl, xwininfo, xprop | `sudo apt install wmctrl x11-utils` | game-ui, obs-record, skills-manager, stream-panel |
 | xinput | `sudo apt install xinput` | game-ui, skills-manager |
@@ -69,4 +69,10 @@ Windows: see [DEPENDENCIES-windows.md](DEPENDENCIES-windows.md).
 The games themselves (Steam, GOG, ...) and their manuals are not included: each `<prefix>-guide`
 reads your own install and documents. dom6-inspector's data is rebuilt from your own Dominions 6 with
 its `scripts/build.py` (git + Firefox).
+
+## Not yet classified
+
+Third-party imports found in the code that this table does not list yet:
+
+- `scipy` (ww2)
 

@@ -69,7 +69,8 @@ context sent; summarising for compactions not counted):
   not in the table.
 
 ## Related skills
-
+, counterfactual-testing (what-if checks with a named direction; symmetry first)
 summarize-logic (step 1), logic-check (step 2), context-audit (measuring what a method costs), manual-first
 (the same rule in games: look it up before trying things), planning (plan before work), save-scum (cheap
 repeatable tests when a test is truly needed), engine4x-dev (the 4X engine's bench and probes).
+churn-fix (the same method for lag, churn and leaks: probe by part before fixing).

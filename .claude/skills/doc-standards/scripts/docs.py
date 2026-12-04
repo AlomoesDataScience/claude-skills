@@ -67,7 +67,12 @@ def check(f):
                     out.append(("error", f"frontmatter has no {k}"))
             if "type:" not in t[:400]:
                 out.append(("warn", "frontmatter has no type"))
-            if f"({name})" not in open(os.path.join(MEM, "MEMORY.md")).read():
+            # as it was (hub files, 2026-12-01):
+            # if f"({name})" not in open(os.path.join(MEM, "MEMORY.md")).read():
+            idx = open(os.path.join(MEM, "MEMORY.md")).read()
+            hubs = [os.path.join(MEM, r) for r in re.findall(r"\]\(([^)]+\.md)\)", idx)]
+            hubbed = any(f"[[{name[:-3]}]]" in open(h).read() for h in hubs if os.path.exists(h))
+            if f"({name})" not in idx and not hubbed:
                 out.append(("warn", "not listed in MEMORY.md"))
     else:
         if name != "BACKLOG.md":

@@ -33,6 +33,17 @@ curate.py mark SESSION "NOTE"       ledger line in Archive/sessions/CURATED.md
 4. Tick applied lines, strike rejected ones, `curate.py mark SESSION "what went where"`.
 5. Digests and proposals stay in the archive (searchable); nothing is deleted.
 
+## Memory merge into skills (periodic, the user 2026-12-01)
+The user: "Mind we do want to actively do memory merges into skills for retention." + "periodically". Read as a recurring job.
+PROPOSAL (Claude, the triggers are mine): run it when `docs.py check` reports MEMORY.md over budget, after about ten new memories, or every two weeks or so.
+1. Copy the memory folder to the scratchpad first. Delete no memory file.
+2. Per memory: grep the skills for each fact. Missing and belongs to a method, tool or game -> add it to that skill, dated, with
+   the user's words. What stays in memory: facts about the user, standing preferences, project status.
+3. Related lines in MEMORY.md become one line to a hub file; the hub lists the old files and where each fact now lives.
+4. `skills.py check`, `skills.py index`, `docs.py check`. Tell the user what moved where.
+Last run: 2026-12-01 (MEMORY.md 61 -> 40 lines, 7 hub files).
+*Fails when:* a fact is moved out of memory into a folder skill that isn't loaded when it's needed. Standing rules stay in memory.
+
 ## Rules
 - Propose, check, then apply - never copy a whole transcript or digest into a skill or memory.
 - Session already summarised in a skill or memory? Mark it with that note and move on.

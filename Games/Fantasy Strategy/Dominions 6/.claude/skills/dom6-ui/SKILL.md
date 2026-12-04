@@ -80,6 +80,8 @@ game-ui's scripts to the path (for `session` and `gameui`).
 - **Playtest setup** (dom6-play): only when the user asks for a new game. Create World with a new
   name, pick the nation in Participants, finish the pretender, review Game Settings, and leave the
   first turn to the user unless told otherwise.
+- **Test saves:** memory `dom6-ui-game-control` says delete any test save Claude created. The later no-delete rule still
+  applies: ask the user first. Never open, delete or play any other save.
 - **Finish**: return the game to where it was (usually the main menu) and give focus back.
 
 ## Virtual-screen commands (dom6bg.py - the default way to look at a game, 2026-11-03)

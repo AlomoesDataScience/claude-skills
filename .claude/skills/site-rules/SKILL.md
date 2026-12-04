@@ -24,6 +24,8 @@ what each site permits.
    any rename.
 4. **Read the site's bot/API policy** if it has one: rate, concurrency, contact info, preferred bulk route.
    robots.txt doesn't hold those.
+   the user reviews every web call at the prompt and keeps it so (2026-11-16: "it's having me review your outside calls, I like that,
+   keeping it"). Don't ask to allow-list or batch calls past it; make each description clear; a denied call is dropped.
 5. **Write the host entry below:** allowed paths, denied paths we would want, rate, bulk route, and the date.
    If a path we need is denied, stop and ask the user. Never route around it (wiki-scout rule).
 

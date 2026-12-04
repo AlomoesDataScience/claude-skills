@@ -33,6 +33,11 @@ The design is in `Kursk 1943.md` §6: the close-combat kit table, "How a regular
 5. **Japan:** read the 1942 and 1944 handbooks (`Theory/Sources/Military Theory/`) as a US view of a foe, and
    tag it so (`sources-by-nation`).
 
+7. **Artillery calls** (the user 2026-12-01, rule): planned barrages are the Kursk way for both sides; rapid call-ins are
+   more American. Fire stops early only when word that the target is dead or the objective taken reaches the guns
+   through spotter, chain or signals. Confirming a kill is a thing you do, easy when the place can be seen.
+   Section: `Kursk 1943.md`, "Artillery calls, signals and HQs as targets" (counter-battery and signals war too).
+
 ## Status / open
 - The Lone Sentry report on German AT tactics: lonesentry.com blocks our scripts (site-rules, 2026-11-23); use
   the archive.org copy or the user's hand download.
