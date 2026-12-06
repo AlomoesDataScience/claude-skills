@@ -29,11 +29,13 @@ and a wrong total points at the term that is off. The math is the explanation; t
      down or not.
    **Hit and kill are always separate terms** in the math, the code, the data and the logs. A fused number (a "casualty radius",
    a single kill chance by distance) is split before it is sourced: each half needs its own source.
-2a. **Reference the salvo model** (the user 2026-12-06: "Reference the salvo model."; combat-models skill, Hughes 1995). The aimed
-   form IS one salvo exchange: `losses = (alpha x A - z x B) / x` -> alpha x A = arrivals (shooters x shots in the pulse), z x B =
-   what the target side stops (cover, interception, suppressing the shooters), 1 / x = P(kill | hit) (staying power x hits to put one
-   out). Hughes' area-fire variant (target position known only roughly) = P(hit) from density. Many small pulses give Lanchester.
-   Pulses take time (the user: "we need gun shots to take time, not just be every 2 seconds one pulse"): the pulse length is the weapon's
+2a. **Reference the user's own salvo model** (the user 2026-12-06: "Reference the salvo model." then "No, I wrote my own salvo model";
+   combat-models skill, reference/salvo-combat-system-for-land-battles.md; Hughes is its parent, not the reference). His shot chain IS
+   the aimed form: engaged strength (strength x frontage) -> salvo (x rate of fire, minus movement) -> accuracy -> hits -> tactics
+   saves (nullified hits) -> armour (penetration - armour) -> losses on the engaged part -> repeat for the period. Intercepts (attacks
+   on the salvo itself) and clustering (one shot, extra hits) are their own terms; initiative and spotting decide who fires first and
+   at what. Map every term of a new formula onto a step of this chain; a term with no step is a new step to name.
+   Pulses take time (the user: "we need gun shots to take time, not just be every 2 seconds one pulse"): the salvo length is the weapon's
    own cycle, so firing first is real.
 3. **Write survival where time matters:** `P(lost by T) = 1 - product over steps (1 - sum of hazards)`; a target already out
    still absorbs arrivals (it enters P(hit)) but never adds to the total again.
@@ -74,6 +76,6 @@ verbatim in `plans/pastes/`, grade it C, check its arithmetic before use.
 - A term cannot be measured in the sim (no event logged for it): add the log first, or the model explains nothing.
 
 ## Related skills
-combat-models (Hughes' salvo model: the formula's parent), counterfactual-testing (one cause at a time, helmet and Wald traps), combat-models (Lanchester, salvo), unit-combat-math (hit,
+combat-models (the user's land salvo system: the reference chain; Hughes), counterfactual-testing (one cause at a time, helmet and Wald traps), combat-models (Lanchester, salvo), unit-combat-math (hit,
 then damage after armour), dice-math (exact odds), logic-check (units, both sides of a transfer), solve-once (hypotheses before
 runs), failure-clauses memory (every theory needs a Fails when), engine4x-tactical.
