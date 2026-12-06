@@ -300,5 +300,23 @@
   [
    "churn-fix"
   ]
+ ],
+ [
+  "save this long command as a template so I can call it with tpl and change the variables",
+  [
+   "templates"
+  ]
+ ],
+ [
+  "the worker merge landed, tick the build checklist rows it completes",
+  [
+   "checklists"
+  ]
+ ],
+ [
+  "design a scenario and read the TOAW designer's numbers for intent",
+  [
+   "wargame-design"
+  ]
  ]
 ]

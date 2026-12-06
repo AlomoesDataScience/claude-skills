@@ -36,3 +36,4 @@ keywords: "penetration, armour penetration, armor, rha, slope, compound angle, p
 ## Related skills
 ww2 (hub), ww2-tactics (who carries what), unit-combat-math (hit and damage math), combat-models (salvo at the
 force level).
+wargame-design (why TOAW equipment values are operational fits, never tactical stats).

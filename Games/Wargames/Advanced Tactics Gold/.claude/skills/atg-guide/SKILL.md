@@ -64,3 +64,6 @@ for a moddable hex wargame. Read them when we design our own.
   **`LEXICON.md`** in this skill folder (`warlang.py lexicon`): units -> roles, terrain -> OAKOC,
   rules -> effects, victory -> end state, task -> game actions.
 - combat-models: The user's land salvo system and Lanchester (concentrate; make fights square when stronger, linear when weaker).
+
+## Related skills
+wargame-design (scenario design method: intent first, then numbers; balance and victory conditions).

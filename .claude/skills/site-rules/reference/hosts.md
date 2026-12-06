@@ -86,6 +86,9 @@ Part of the site-rules skill; SKILL.md links here.
   Leo Niehorster's site: the German WWII Organizational Series index (`/011_germany/books_gwwii/index_vols.htm`) and his
   OOB pages. The user gave the link 2026-12-02. A one-man private site: one page at a time, --pause 4 or more; the books are his
   work: read for facts, cite, never redistribute (license-check).
+- Rechecked 2026-12-06 (textpull check: allowed, no crawl-delay) for the Kursk 4 July 1943 charts (`/012_ussr/43-06-30_Kursk/`,
+  the user: "pull that stuff, remember check robots.txt"). The charts are GIF image maps: names are in <area> alt/title; nhcrawl.py
+  (job tmp) pulled them Wayback first, direct where Wayback lacked a page, 4 s apart, stop on any error.
 
 ### dupuyinstitute.org (robots.txt 2026-11-24)
 - Allowed: WordPress default, denies only `/wp-admin/` and `/stats/` (`robots/dupuyinstitute.org-2026-11-24.txt`);
@@ -147,6 +150,8 @@ Part of the site-rules skill; SKILL.md links here.
 
 - **Used 2026-11-23:** `advancedsearch.php` (one search), `/metadata/<item>` (one file list) and two
   `/download/` files (TME-30-4511945, 1945 German handbook), 4 s apart. All 200.
+- **Used 2026-12-06 (the user: "Also Go do the web scrape stuff"):** `/download/reisswitz-1824/Reisswitz1824_djvu.txt` (200, 139,564 B) and one
+  `advancedsearch.php` for the 1791 French infantry Reglement (200, 0 results; not searched again). 4 s apart.
 
 ### www.lonesentry.com (2026-11-23) - DO NOT FETCH
 - The robots.txt request came back with HTTP **465 and an "Access Denied" page** (saved as
@@ -197,3 +202,47 @@ Part of the site-rules skill; SKILL.md links here.
   Museum Alkmaar '40-'45, a Dutch WW2 museum on Google Sites; catalogue of German manuals (H.Dv., D., M.Dv., L.Dv. ...) by number,
   title and edition date. Allowed (no rules). Wayback copies exist (2026-09-22): use those first. One page at a time, the user's request
   only. Catalogue text only (titles, dates); no scans linked from the 209-249 page.
+
+### luftwaffeinprofile.se (robots.txt checked 2026-12-05: allowed, no crawl-delay)
+- A Swedish aircraft-profile hobby site. One page pulled on the user's request (2026-12-05, Kuban air battle: "Bf 109 vs Aircobra")
+  with textpull.py get, one request. Grade C (hobby site). Copy not saved to robots/ (verdict only).
+
+### Napoleonic map sources (robots.txt 2026-12-06; the user: "Can you try to grab all these?", a Gemini list of map archives)
+- www.loc.gov: ALLOW item/resource pages and the JSON API (?fo=json); Crawl-delay 5 for *. Rights per item (pre-1926 maps usually
+  "no known restrictions"): read each item's rights field. Bulk route: the JSON API, one request at a time, 5 s apart.
+- library.mcmaster.ca: ALLOW the Clifford collection page; no delay. Its images live on another host (check that host first).
+- militarymaps.rct.uk: Crawl-delay 5 for *, nothing disallowed. Images (c) Royal Collection Trust: research only, never ship.
+- www.davidrumsey.com: ALLOW luna detail pages, but Crawl-delay 500 (s) for *: at most one request per 8 min 20 s. Rumsey's images
+  are CC BY-NC-SA: research only for a paid game.
+- gallica.bnf.fr: robots.txt itself answered 403 with an HTML page (2026-12-06): STOP, no script requests; the user's browser only.
+- 2026-12-06 results: loc.gov answered 503 on the 4th JSON search (after 3 good ones): stopped, catalogue of 115 kept; retry later,
+  slowly. library.mcmaster.ca: the Clifford page returned an access-denied bot challenge: STOP, the user's browser only.
+  militarymaps.rct.uk: essay page read; images (c) Royal Collection Enterprises; terms page not read.
+- geo.public.data.uu.nl (2026-12-06): robots.txt 404 (none); directory listings answer an Anubis proof-of-work bot check: STOP, the user's browser only.
+- **loc.gov fetch 2026-12-06 ~16:25:** 33 of 115 map JPEGs (9.5 MB, Build Proposal/references/period-maps/loc/), then HTTP 503 from tile.loc.gov (second 503 today, the first on search). Stopped. Diagnosed (the user: "figure out what happened to library of congress?"): the LoC limits page (www.loc.gov/apis/json-and-yaml/working-within-limits/, read 2026-12-06) gives 20 req/min JSON, 150/min image services, a block = 429 or CAPTCHA for 1 h (the countdown restarts on any request). Our rate is 12/min, and a 503 is not their block signal. One test request for the next map: 200 in 0.65 s; the failing map (2010589558, Talavera 1809, 25 % = 2002 px) at 12.5 %: 200 in 0.66 s. So the IIIF server fails to render huge scans at 25 %. locmaps.py now drops once to the next smaller listed size on a 503, then stops.
+
+### RKKA 1:100,000 map archives (robots.txt 2026-12-06; the user's Gemini paste "I'll ask gemini for the map")
+- **earthworks.stanford.edu:** `User-agent: *`, Crawl-delay 10; denies facets, bbox searches, /catalog/*/metadata, /restricted/.
+  `/catalog/<id>` pages ALLOW (sitecheck: no collisions). Files are served from other Stanford hosts (check them before use).
+- **datacore.iu.edu:** `User-agent: *` DENIES `/downloads/` and zip/globus downloads; Crawl-delay 10; GPTBot, Bytespider and others blocked
+  outright. So IU's 1,754 RKKA sheets are BROWSER ONLY for us (the user); catalog pages allowed.
+- **digicoll.lib.berkeley.edu:** `User-agent: *`, Crawl-Delay 5, nothing denied.
+
+### commons.wikimedia.org (robots.txt 2026-12-06, flags1; the user 2026-12-06 "go slow trawl these for flags")
+- robots.txt copy: `robots/commons.wikimedia.org-2026-12-06.txt` (200, 4294 bytes; same text as en.wikipedia.org: 30 blocked bots,
+  SemrushBot Crawl-delay 5, nothing for `*` but the same Disallow paths). sitecheck: no collisions with our UAs.
+- **ALLOW:** article-style pages, so a file's description page `/wiki/File:Name.svg` (licence, author, date). **DENY:** `/w/index.php?...`
+  and `/w/api.php` (all of `/w/` except load.php and the mobileview exception). So: description pages by `/wiki/File:` only; the
+  licence and author are read from that page's text. The picture itself comes from upload.wikimedia.org (entry above).
+- Rate: Robot policy as for en.wikipedia.org (one request at a time, wait 5 s after a slow one); flags1 uses 10 s apart, stop at the
+  first non-200. UA: dumpbot with the contact from `.claude/private/wikimedia-contact.txt`.
+
+### tankfront.ru (2026-12-06; the user: "go try to scrape tankfront.ru")
+- Direct: connection TIMED OUT (no answer in 30 s) on the first request (robots.txt), likely a block on foreign IPs or downtime.
+  Per failure-protocol: not resent. Use the Wayback copies.
+- robots.txt (Wayback copy 2026-01-15, `robots/tankfront.ru-wayback-20260115.txt`): a stock Joomla file, `User-agent: *` denies only
+  system folders (/administrator/, /images/, /media/ and so on); no bots named, no Crawl-delay; sitecheck: unit pages like
+  /ussr/tp/gvtp034t.html ALLOW, no collisions.
+- Route: web.archive.org snapshots (`/web/<ts>id_/http://tankfront.ru/...`), 4 s apart. Content: TsAMO-based unit histories
+  (Drig and others); copyrighted text: cite, facts into our data in our own words, never ship the text.
+- Used 2026-12-06: 1 direct request (robots.txt, timed out), then Wayback: robots copy + 6 pages (34th, 47th, otb index, 512/514/515), all 200, 4 s apart.

@@ -74,3 +74,5 @@ summarize-logic (step 1), logic-check (step 2), context-audit (measuring what a 
 (the same rule in games: look it up before trying things), planning (plan before work), save-scum (cheap
 repeatable tests when a test is truly needed), engine4x-dev (the 4X engine's bench and probes).
 churn-fix (the same method for lag, churn and leaks: probe by part before fixing).
+wargame-design (a missed outcome band: read the model before changing a judgement number).
+micro-tests (small named checks, not whole builds)

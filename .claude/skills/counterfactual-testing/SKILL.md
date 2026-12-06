@@ -61,8 +61,29 @@ the wounded, this is the helmet problem." Two classic traps (the helmet story is
   returned). Look at what is missing from the sample.
 - **Shift, not removal:** take one cause away and the losses often move to another (Kursk, all artillery off: German losses
   -14 % only, small arms +10 %). Predict where the burden goes, not only that the total falls.
+- **The record behind it** (the user 2026-12-04, paste, grade C lead): the "British generals nearly banned the helmet" story is a
+  teaching puzzle (Sloane, Lateral Thinking Puzzles, 1991, #85); the real shift is in French records after the 1915 Adrian
+  helmet (more head wounds reached the clearing stations, head-wound deaths fell; surgeons answered the critics with the data).
+  And the survivors became data: men living with occipital wounds under the shallow Brodie let Gordon Holmes map the visual
+  cortex. The user: "survivorship bias literally allowed us to map the brain and figure out what stuff did." So the new survivor
+  population is a source in itself: when a rule keeps men alive, read what the new wounded tell you (where hits land, which
+  causes now leave wounded rather than dead), not only the total.
 - These traps sit in every model with flows between states (the user: "Your economic stuff is absolutely full of things like
   that I'm sure, so this kind of counterfactual testing will clean it up fast").
+
+## Sensitivity: what one value does to the end point (the user 2026-12-06, rule)
+The user: "yeah we kinda need to be able to say okay, what does changing a value do to the end point, and how does it matter, and you
+can do this with counterfactual testing." So every tuning value we suspect gets a sensitivity run, not a guess:
+1. **End points first:** the outcomes we judge by (the pass targets: time to break the first belt, day-1 losses by side and cause,
+   tank losses, rounds per man lost, loss per sortie). Fixed list, same for every run.
+2. **One value, a few steps** (e.g. x0.5, x0.75, x1, x1.5, x2, or the sourced low/high), everything else equal, same seeds, enough
+   seeds for the noise (paired). Direction predicted before the run.
+3. **How it matters:** per end point, the change and its spread; elasticity (% change in the end point per % change in the value);
+   and whether it moves the end point TOWARD or AWAY from the history band. Rank values by effect (a tornado table), so we tune the
+   few that matter and leave the rest at their sourced values.
+4. **Traps:** a value that moves an end point by changing who is counted (helmet), or moves losses to another cause (shift), is
+   read per cause and per man exposed. Two values that only work together get a 2x2, not two one-way runs.
+Fails when: the end point is noisier than the effect (more seeds or a smaller scenario); or the value acts only past the run's end.
 
 ## Per project
 - 4X engine tactical (C#): checks in `src/Sim/Tactical/SelfTest.cs` ("CF ..." and "DF1c ..."), the duel helper `DfDuelForTest`
@@ -75,5 +96,15 @@ the wounded, this is the helmet problem." Two classic traps (the helmet story is
 - A cause matters only at scale (operational reach, attrition over days): a small fight cannot show it; use a scenario run.
 
 ## Related skills
-solve-once (hypotheses before runs), logic-check (sanity checks on a formula), combat-models (Lanchester and salvo directions),
+solve-once (hypotheses before runs), logic-check (sanity checks on a formula), combat-models (Lanchester and salvo directions),, pure-math-model (explain a sim total as an identity of hit and kill terms)
 engine4x-tactical and engine4x-dev (where the checks live), failure-clauses (every theory's Fails when), own-theories.
+wargame-design (symmetric test first in scenario design; the user's AMBS mirror test).
+micro-tests (run checks as small named groups)
+
+## Unknown inputs are bands, not numbers (the user 2026-12-06, rule)
+The user, on paper establishment vs real strength: "We solve this by counterfactual testing. There's other ways of handling it for sure,
+I'm just not aware." Method: give each unsourced input a band (floor, ceiling: e.g. 55-100 % of establishment), run the end points at
+both ends and across it, same seeds; if the result doesn't move, the unknown doesn't matter; if it does, source it first (sensitivity
+ranking). Companions: draw unknowns from their bands per seed (the result becomes a spread); a prior from the units that ARE sourced
+(their real share of establishment); bounding runs (all at floor / all at ceiling). Never fit unknowns to the historical outcome: that
+is tuning to the answer. Fails when: the bands are so wide the result says nothing; then report "unknown" plainly.

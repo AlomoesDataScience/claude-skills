@@ -25,7 +25,7 @@ keywords: "eastern front, ostfront, great patriotic war, kursk, citadel, zitadel
    defence (doc 22), not when a date arrives.
 
 ## Status / open
-- Dates to confirm: the Donets/Mius diversion, Oryol's fall, the 5th Guards Tank Army march distance. The
+- Dates to confirm (2026-12-05: Mius/Izium began 17 July per the dump; the 1943 timeline is in `kursk/timeline-1943/`, 232 rows): the Donets/Mius diversion, Oryol's fall, the 5th Guards Tank Army march distance. The
   Sicily, Donbas and Roland articles are now in `kursk/sources/` (plan step 6).
 - Tactical demo v0.3.9 (2026-11-25) has every system as a prototype, plus the OOB additions (653/654 Ferdinand,
   Pz-Brigade 10, s.PzAbt 503, and the 4th Gds, 27th, 47th and 53rd Armies; commit 03112ba). Next is v0.4.0: the
@@ -34,4 +34,5 @@ keywords: "eastern front, ostfront, great patriotic war, kursk, citadel, zitadel
 
 ## Related skills
 ww2 (hub), soviet-doctrine, military-operations (culmination, lines of operation), toaw4-guide (an operational
-wargame to compare with; no Kursk scenario found in our copy yet), ww2-air, ww2-tactics.
+wargame to compare with; our Steam copy holds four Kursk scenarios plus Fire in the East 2 (checked 2026-12-05; list in the TOAW folder, "Scenario picks (Gemini, 2026-12-05).md")), ww2-air, ww2-tactics.
+wargame-design (checking a scenario's OOB row by row; TOAW scenarios as OOB leads, numbers as tuning).

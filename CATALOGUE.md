@@ -14,6 +14,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | borrow-from-games | generic | Use every learned game as a parts bin for designing ours: a systems taxonomy, borrow.py catalogue and search. |
 | chat-review | generic | Review past Claude Code sessions without loading raw transcripts: chatreview.py makes a short digest, then summarise it or mine it for lessons and new skills. |
 | check-skills | generic | Check which skills a task needs and load all that fit, via the hook's hints, checkskills.py and the routing INDEX.md. |
+| checklists | generic | Build checklists kept current: after a task or worker merge, find rows the change completes (files, toggles, features), tick them with date and evidence, list newly unblocked rows; checklist.py scan/t |
 | churn-fix | generic | Find and fix churn in .NET code: churn vs leak vs CPU hotspot, garbage per step, probe by part, kept buffers, same-run check, churnscan.py. |
 | cleanup | generic | Cleanup pipeline: cleanup.py catalogues a folder's clutter (duplicates, installers, archives, caches, temp, empty, loose files) for the user to tick; ticked items move to a reversible holding folder. |
 | combat-models | generic | Combat models for playing and designing games: Hughes' salvo model, Lanchester's laws, Helmbold, with combat.py. |
@@ -46,6 +47,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | map-camera | generic | Drive a game's map camera to see everything: find the camera controls, clear overlays, centre, zoom, pan. |
 | map-measure | generic | Get a game map's size and dimensions early so every square can be found in photos. |
 | map-usage | generic | Generic method for using any game's map to make decisions: layout, grid, coordinates, zones, sides, fog, terrain. |
+| micro-tests | generic | Test code with micro tests, not whole builds or full suites: test runner only, the named checks a change touches, few seeds, guard hashes; the full suite once at merge. |
 | military-doctrine | generic | Real tactics from US Army FM 3-90 for games: operations, forms of maneuver, tactical tasks, security, recon, control measures. |
 | military-operations | generic | The operational level of war from FM 3-0 for games: principles of war, operational art, lines of operation, culmination. |
 | mod-diff | generic | Find what a mod or patch changed in any game and what got better or worse, by diffing exported tables. |
@@ -55,6 +57,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | own-theories | generic | Build our own theories from everything we pull: claims notes while reading, theory files with evidence for and against, a test, and the user's ruling. |
 | photo-map | generic | Find out what is going on in any map game: identify UI vs map, zoom out, photograph the whole map, stitch (panorama.py), build the board. |
 | planning | generic | Make a detailed plan before non-trivial work, save it as a file (plan.py) and re-read and tick it as work goes. |
+| pure-math-model | generic | Explain a simulation as pure math: total = sum of causes, each a product of terms (arrivals, hit chance, kill chance), no numbers; check the sim term by term. |
 | rules-skills | generic | Turn a game's rules into a family of mechanics skills and guides (the method behind the Dominions 6 set). |
 | save-scum | generic | Learning-only save and reload around tests to repeat them or undo a bad result. |
 | scouting | generic | Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. |
@@ -67,14 +70,18 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | soviet-doctrine | generic | The Soviet school of operations and tactics for games (FM 100-2-1 and a CIA report): echelons, deep battle, norms. |
 | stream-panel | generic | A side window for recordings and streams: tracker on top (game, status, goals) and Claude's live log below. |
 | summarize-logic | generic | Write down what a text actually says, line by line and in order (code, a paper, a rules document), before judging or changing it. |
+| templates | generic | Saved text templates as one short command (tpl): run a long shell command, print a text block, or insert lines at anchors in several files, {{var}} filled per call, every expansion logged. |
 | unit-combat-math | generic | Unit-versus-unit combat math for any game: hit chance, damage after armour, rounds to kill, both ways. |
 | unload | generic | Unload context: write a hand-off file, then clear or compact; find old context again with recall. |
 | video-watch | generic | Read and watch local video files with video.py: info, transcript, frames at chosen times. |
 | waiting-checklist | generic | Make a checklist document for work parked until something happens (game free, the user's go, a file). |
 | war-concepts | generic | Glossary of war concepts for games, triaged from Wikipedia's war index into what matters for play and design. |
 | war-language | generic | Translate a game's situation up into military terms (METT-TC, SALUTE, mission, intent), reason there, and back down into orders. |
+| wargame-design | generic | Scenario and wargame design: intent first then numbers, the user's AMBS design practices, reading another designer's numbers for intent, history versus tuning, OOB checks, TOAW scenarios as data. |
 | wiki-scout | generic | Find and pull wikis, manuals and docs for a game or franchise as safe text (Wayback first) with scout.py. |
+| worker-management | generic | Run a fleet of worker agents day to day: the queue, the machine limit, starting, mid-run rule changes, restart and duplicate-session recovery, collisions, finishing, A/B model trials. |
 | worker-merge | generic | Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files, three-way merge (wmerge.py), the problems log. |
+| worker-model-choice | generic | Choose the model and effort for each worker agent (Fable, Opus, Sonnet, Haiku): prices, a job-to-model table, our trial results, and how to run and score a model trial. |
 | write-skill | generic | How to write or rewrite a skill so it passes the checker and gets used: format, budgets, keywords, layout, where it goes. |
 | ww2 | generic | Hub for Second World War knowledge: where our WW2 sources, data and docs live, pulling more from the local Wikipedia dump, source grades, the nation rule. |
 | ww2-air | generic | WW2 air war as we model it: air armies, Luftflotten, airfields as places, aircraft as counts, the sortie cycle, ground attack, Flak, maintenance, losses per sortie. |
@@ -189,5 +196,6 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | hos-guide | Games/Wargames/Hex of Steel/.claude | Starter guide to Hex of Steel, a WWII-and-beyond hex wargame in the Panzer General tradition. |
 | toaw4-guide | Games/Wargames/The Operational Art of War IV/.claude | Starter guide to The Operational Art of War IV, operational hex wargame and scenario editor. |
 | witp-guide | Games/Wargames/War in the Pacific/.claude | Starter guide to War in the Pacific Admiral's Edition, the grand-scale WWII Pacific wargame. |
+| engine4x-numbers | Projects/Our Games/4x Game Engine/.claude | Project standard for numbers in the 4X engine and our games: integers and fixed point, no floats in sim code, scales, widening, truncation, IntMath roots and division, converting old double code. |
 | economic-theory | Theory/Sources/Economic Theory/.claude | The user's own economic theory (THE USER.md), the classics (Smith, Mill, Marx) as searchable text, and paradigm notes from the economics portal (PARADIGMS.md). |
 | military-theory | Theory/Sources/Military Theory/.claude | The user's military theory shelf as searchable text, with his essay on space warfare and the classics. |

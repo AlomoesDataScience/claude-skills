@@ -64,6 +64,7 @@ session, with two spellings. The user: "consider failure protocols for if there'
 | `g PATTERN [PATH] [-m 3] [-T 40] [-i]` | `grep -rn`: matches per file, then capped lines |
 | `peek FILE` / `peek FILE HEADING words` / `peek FILE 120:160` | `cat` or reading a whole file: outline, one section, or a range |
 | `peek FILE.cs` / `peek FILE.cs\|FOLDER METHOD ...` | `sed -n A,Bp File.cs`: outline, or those methods without comments |
+| `tpl NAME var=value ...` | typing the same long text again (a 60-name env list, 4-file toggle wiring, brief rules): a saved template, run / printed / inserted at anchors, logged (templates skill) |
 | `bgp ...` `ho ...` `ctxa` `skl ...` | `python3 -I "/home/.../game-ui/scripts/bgplay.py" ...` etc. (handoff, context-audit, skills-manager) |
 - **Commands short**: a reusable analysis goes into a script on disk ONCE (in the skill it belongs to), then
   is called with arguments - no 60-line heredoc Python per question (inline scripts were 2.5 M tokens).
@@ -86,4 +87,5 @@ routing, budgets, archive, review and cleanup tools); run after changing any of 
 `context-audit` after a change; compare req, avg ctx and the source table with the 2026-11-09 baseline.
 
 ## Related skills
-unload, context-audit, check-skills, game-ui (`text`, `read`, `shot --box`), loading-screens.
+unload, context-audit, check-skills, game-ui (`text`, `read`, `shot --box`), loading-screens, templates (`tpl`: repeated text as one call).
+micro-tests (small named checks keep test output small)

@@ -42,5 +42,5 @@ Syntax: `NdM`, `+K`, `kh3`/`kl3`, `!` (explode, max counts full), `!d` (max coun
 - d20 systems: 1d20+5 vs 1d20+3 = 57% / 4.5% tie / 38%.
 
 ## Related skills
-unit-combat-math (hit, damage, kill chains), combat-models (army-scale Lanchester/salvo), rules-skills,
+unit-combat-math (hit, damage, kill chains), combat-models (army-scale Lanchester/salvo), rules-skills,, pure-math-model (explain a sim total as an identity of hit and kill terms)
 dom6-drn, fog2m-guide, battle-tactics, borrow-from-games (dice systems for our games).

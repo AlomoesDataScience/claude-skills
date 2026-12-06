@@ -43,3 +43,42 @@ Status: active (2026-12-04). One entry per problem: what happened, the fix, wher
     (`while kill -0 $PID`), a done-file, or `pgrep -f "[P]ATTERN"` (the bracket stops the self-match); after a worker reports,
     list its leftover loops (`pgrep -x sleep` -> parent cmdline) and stop them by PID.
 19. **Question caps lifted** (the user 2026-12-04 evening: "you can uncap the questions, actually, I can answer a lot of questions."). The bottleneck was documents to read, not questions. Keep: labelled blocks with defaults, in REVIEW PLEASE HERE; no doc reading for him.
+
+## 2026-12-05: a duplicate session after a restart made two writers in one worktree
+- Seen: after "the previous session ended", the running workers were auto-restarted from their transcripts, and a second copy of the
+  coordinator session ran in the background ("Session handoff continuation (4)"). A second writer edited dice1a's worktree while the
+  restarted dice1a did too: Dice.cs overwritten, ~36 files edited with the same naming. dice1a saw foreign edits, stopped, reported.
+- The user's reading (verbatim): "Oh yeah, so uh, I think if I press the background hotkey it accidentally duplicates things."
+- Fix / rule: after any restart or "restarted from saved transcript" notice, run ListAgents FIRST; a peer session started at the same
+  time = a copy: ask it (or the user) to stop before any worker writes on. Briefs already say "stop if edits appear that aren't yours" -
+  keep that line: it caught this. A worktree with two writers is restarted clean (save its patch first), never merged.
+
+## 2026-12-06: a reused slug overwrote a finished job's notes and card (air1)
+- What: I briefed a new job "air1" on 2026-12-06 though "air1" had run on 2026-12-05 (pilot-skill fixes). Same notes path
+  (.claude/agent-notes/air1.md) and card (plans/code-cards/air1.md); the new worker's first command `printf > notes` and a card
+  `cat >` replaced both. It reported the notes loss; not the card.
+- Recovered: both rebuilt from the old worker's transcript (subagents/agent-ac5c2424...jsonl: its Write + every append, replayed in
+  order; 6,431 bytes = the size it had) -> agent-notes/air1-2026-12-05.md, code-cards/air1-2026-12-05.md.
+- Fixes: mkwt.sh refuses a slug whose worktree, notes or card exists (FORCE=1 to reuse on purpose); the brief footer says notes and
+  card are APPEND ONLY and an existing file at start = stop and report a slug clash. Also: mkwt.sh hid `git worktree add` errors, so
+  an existing worktree would have been silently reused (not what happened this time: src-air1 was fresh at 6b4c753).
+- Rule: new slugs per job, never per topic: air3, forces5... check `ls .claude/agent-notes plans/code-cards` before naming.
+
+## 2026-12-06: union merge kept a replaced line (TacView.cs DrawTokens/DrawAir drawn twice)
+- map4 replaced `DrawTokens(ctx); DrawAir(ctx);` with `if (LayerOn(..))` versions (old lines commented). A later union merge
+  kept the old live lines too, so tokens and air drew twice every frame (double alpha; the V panel couldn't hide them). Found by map6.
+- Fix: commented the duplicates. Lesson (the "Fails when" in SKILL.md, seen for real): after a union merge, grep each union file for
+  a live line that also appears as a "... as it was" comment: `grep -n "as it was" FILE` then check its live twin is gone.
+- 2026-12-06 ~15:53 CST: a worker's kill/pgrep command raised a prompt the user had to see ("bash block" / "yeah it's a worker using kill
+  commands or something"). geo1 had earlier used `pgrep -f`, which matched and killed its own shell. Rule sent to every running
+  worker: no kill, pkill, killall or pgrep -f at all; to stop your OWN run, `kill PID` only for a PID your own command started
+  (from `$!` or a `ps` line you read), never a process of another worker or the coordinator. Put it in common-footer.txt.
+
+## 2026-12-06: re-merging a worker that was resumed after its first merge (lag1 -> lag1b)
+- Problem: the resumed worker's worktree still had its first round's lines as the base, so mergeflow saw (a) NEW-CLASH on its own new file
+  (main held round 1, the worktree round 2) and (b) a union merge in TacView.cs that kept round 1's live line in front of round 2's
+  replacement (two live unfold loops).
+- Fix used: main's Lag1Tree.cs was an exact prefix of the worker's, so the worker's file was taken whole; for TacView.cs the worker's whole
+  method was taken after a script checked every line of main's method appears in it (live or commented). Backups in premerge-mf/lag1b-manual.
+- Rule: when resuming a merged worker, make a fresh worktree (mkwt.sh SLUGb) from main instead, or expect this and check the union files'
+  methods for twins.

@@ -1,7 +1,7 @@
 ---
 name: worker-merge
 description: "Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files, three-way merge (wmerge.py), the problems log. Use before spawning code workers and when merging their work."
-keywords: "merge, worker merge, agent merge, worktree, mkwt, wmerge, git merge-file, union merge, conflicts, toggle files, registry files, parallel agents, integration, rebase, base snapshot, merge issues, worker problems, worker log"
+keywords: "mergeflow, merge tool, settle conflicts, line fix, merge, worker merge, agent merge, worktree, mkwt, wmerge, git merge-file, union merge, conflicts, toggle files, registry files, parallel agents, integration, rebase, base snapshot, merge issues, worker problems, worker log"
 ---
 
 # Worker merge - keep parallel workers' code mergeable
@@ -26,7 +26,7 @@ when a fix is general. Spawning rules (when, briefs, budgets) are in agent-stand
    discovered by attribute/interface and per-feature loc files, so features stop sharing files at all.
 4. **Every brief carries the current all-off env list** (all toggles so far + the worker's new ones) and the current known-fail
    list, so a worker can tell its own failures from the base's.
-5. **Machine gate:** RAM is the limit (4X box: 7 GB). Cap at 3 code workers + 1 doc worker; briefs say check `free -g` before a
+5. **Machine gate:** RAM is the limit (4X box: 7 GB). Cap at 3 code workers + 1 doc worker, at most 2 of them building at once (2026-12-06, worker-management); briefs say check `free -g` before a
    suite and wait (Monitor until-loop) under 2 GB. Build with `-p:UseSharedCompilation=false` so no worker kills a compiler
    server another is using (LOG 8).
 6. **Merge early and often, smallest first.** New workers start from the newest merged state (mkwt.sh again). A worker already
@@ -42,6 +42,17 @@ when a fix is general. Spawning rules (when, briefs, budgets) are in agent-stand
 5. **Record:** the doc section (built, merged uncommitted, numbers), the status plan line, a LOG.md entry for anything new.
 6. **Commit only on the user's go** (irreversible-actions); probe strip first (engine4x-dev).
 
+## 2a. One command: mergeflow.py (2026-12-05, the user: "build a proper merge tool? Reduces token usage.")
+- `scripts/mergeflow.py merge PROFILE SLUG ... [--apply]`: wmerge `--resolve` per worktree (hunks where one side only added lines
+  are settled: the other side plus those lines), backups made automatically, new default-on toggles added to the all-off list.
+  Stops at an unsettled conflict.
+- `scripts/mergeflow.py fix FILE --old "LINE" --new "LINE" [--apply]` (the user: "overwrite specific lines with specific lines in case of a
+  conflict or an impropper merge"): the old line stays as an "as it was (merge fix)" comment in code; `--hunk N --take main|worker|both`
+  settles a conflict block.
+- `scripts/mergeflow.py check PROFILE [--suite]`: marker scan, build, guard hashes (all-off must match; all-on vs last run), suite
+  in the background with a done file. 4X profile: `Projects/Our Games/4x Game Engine/plans/merge-profile.json`.
+- First use 2026-12-05: flame2 in 2 calls with 4 output lines (the hand way: about 6 calls and a conflict read).
+
 ## Fails when
 - Two workers change the same lines of a non-registry file: wmerge reports CONFLICTS; resolution needs reading both designs.
 - A worker's change depends on another unmerged worker's change: merge order matters; merge the dependency first.
@@ -50,4 +61,8 @@ when a fix is general. Spawning rules (when, briefs, budgets) are in agent-stand
 
 ## Related skills
 agent-standards (when to spawn, briefs, budgets, the defined agents), engine4x-dev (build, suite, probe strip, commit),
-engine4x-tactical (the 4-place toggle recipe), counterfactual-testing, solve-once.
+engine4x-tactical (the 4-place toggle recipe), counterfactual-testing, solve-once., templates (tpl tac-guard-off / tac-build / tac-suite)
+checklists (after each merge: checklist.py touch the merged files and toggles, tick the rows they complete).
+
+- Lesson (2026-12-05, op2 merge): mkwt.sh stages main's uncommitted work as the worktree base, and the merge diffs against HEAD. So anything that sat in main when the worktree was made and was later removed from main (drill4's stray tpl lines) comes back with that worker's merge. After each --apply, diff against the pre-merge backup and check that every added line belongs to the worker (premerge-mf/<slug>-<time>/).
+worker-management (running workers day to day), micro-tests (workers run micro tests; the full suite is the merge run)

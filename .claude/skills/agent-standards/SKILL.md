@@ -83,7 +83,7 @@ want to skill out standards for managing this". Rule (memory `parallel-agents`):
 
 ## Related skills
 doc-standards (docs.py, labels, one fact one place), doc-capture (how fixes to docs are made), counterfactual-testing (the first
-agent job), delegate (acting on the user's behalf), context-hygiene (why agents save context), engine4x-dev (build rules).
+agent job), delegate (acting on the user's behalf), context-hygiene (why agents save context), engine4x-dev (build rules)., templates (tpl agent-brief-footer: the standard rules in one call)
 
 ## Lesson 2026-12-04 (suppression-fire worker): isolation gives the wrong repo for src/ work
 - `isolation: worktree` makes a worktree of the repo the session starts in (the workspace repo, old snapshot f0805a7), not of the
@@ -96,3 +96,5 @@ agent job), delegate (acting on the user's behalf), context-hygiene (why agents 
   --exclude=<clashing file>`, then `--include=<file> --reject` and hand-apply the .rej hunk.
 
 Code integration (worktrees, ownership, three-way merge, the problems log): **worker-merge** skill (2026-12-04).
+worker-management (running the fleet: queue, RAM limit, restarts, duplicates, A/B trials), micro-tests (how workers test)
+worker-model-choice (which model and effort per job; model trials)

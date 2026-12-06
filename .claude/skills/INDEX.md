@@ -19,15 +19,16 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 | New game | learn-to-play, manual-first, game-sources, game-setup, game-ui, wiki-scout, learn-to-mod |
 | Install / launch a game | install-windows-games, game-setup, loading-screens |
 | Screen work / recording | game-ui, idle-view, hand-back, obs-record, stream-panel |
-| Designing our games | borrow-from-games, balance-of-power-method, engine4x-design, heresiarch-guide, combat-models, dice-math |
+| Designing our games | borrow-from-games, balance-of-power-method, engine4x-design, heresiarch-guide, combat-models, dice-math, wargame-design |
 | Music, ABC tunes | abc-notation, license-check, engine4x-design |
 | Licences, outside code or assets, releases | license-check, site-rules |
 | WW2 facts, units, weapons, battles | ww2, ww2-armour, ww2-tactics, ww2-air, ww2-eastern-front, soviet-doctrine |
 | Library and documents | library-intake, source-triage, wiki-scout, game-sources, doc-standards, cleanup |
 | Skills work (new skill: wanted, intake scan, write, intake run) | skills-manager, write-skill, generalize-learning, skill-sync, rules-skills |
 | Bug checking / code or paper read | summarize-logic, logic-check, solve-once, context-audit |
-| Context / usage | context-hygiene, unload, context-audit, chat-review, archive-curator |
+| Context / usage | context-hygiene, unload, context-audit, chat-review, archive-curator, templates |
 | The user away / long task | delegate, waiting-checklist, planning, user-todo |
+| After a task or worker merge (tick build checklists) | checklists, worker-merge, planning |
 
 ## Generic skills (project root)
 
@@ -40,6 +41,7 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 - **borrow-from-games** - Use every learned game as a parts bin for designing ours: a systems taxonomy, borrow.py catalogue and search _[has, engine, heresiarch, pocket, ambs, anything, new, regardless, genre, theme, rule, pull, figure, historical, ...]_
 - **chat-review** - Review past Claude Code sessions without loading raw transcripts: chatreview.py makes a short digest, then summarise it or mine it for lessons and new skills _[past chat, old session, conversation history, transcript, jsonl, digest, summarise, summary, summarization, review, ...]_
 - **check-skills** - Check which skills a task needs and load all that fit, via the hook's hints, checkskills.py and the routing INDEX.md _[before, acting, request, relevant, make, tells, set, auto, auto-loads, through, userpromptsubmit, sessionstart, hook, ...]_
+- **checklists** - Build checklists kept current: after a task or worker merge, find rows the change completes (files, toggles, features), tick them with date and evidence,... _[build checklist, unit type checklist, formation checklist, tick checklist, update checklist, complete checklist, ...]_
 - **churn-fix** - Find and fix churn in .NET code: churn vs leak vs CPU hotspot, garbage per step, probe by part, kept buffers, same-run check, churnscan.py _[churn, garbage, gc, allocation, alloc, lag, stutter, leak, memory leak, sawtooth, rss, gen0, gen2, hot loop, ...]_
 - **cleanup** - Cleanup pipeline: cleanup.py catalogues a folder's clutter (duplicates, installers, archives, caches, temp, empty, loose files) for the user to tick; ticked... _[clean up, garbage files, junk, clutter, catalogue, catalog, duplicates, installers, zips, archives, caches, pycache, ...]_
 - **combat-models** - Combat models for playing and designing games: Hughes' salvo model, Lanchester's laws, Helmbold, with combat.py _[mathematical, words, wikipedia, articles, copies, military, theory, wiki, view, leads, relevant, today's, artillery, ...]_
@@ -72,6 +74,7 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 - **map-camera** - Drive a game's map camera to see everything: find the camera controls, clear overlays, centre, zoom, pan _[drives, needs, control, in-game, key, list, first, manual, screen, choose, top-down, angled, view, whole, detail, ...]_
 - **map-measure** - Get a game map's size and dimensions early so every square can be found in photos _[before, reading, terrain, planning, read, setup, screen, scenario, info, advanced, options, editor, manual, find, ...]_
 - **map-usage** - Generic method for using any game's map to make decisions: layout, grid, coordinates, zones, sides, fog, terrain _[board, establish, borders, deployment, war, reading, photos, knowing, invisible, needs, tooltip, overlays, line, ...]_
+- **micro-tests** - Test code with micro tests, not whole builds or full suites: test runner only, the named checks a change touches, few seeds, guard hashes; the full suite... _[micro test, micro tests, small test, focused check, don't build the whole build, full suite, suite, Bench, ...]_
 - **military-doctrine** - Real tactics from US Army FM 3-90 for games: operations, forms of maneuver, tactical tasks, security, recon, control measures _[playing, designing, distilled, words, theory, shelf, page, refs, types, frontal, attack, penetration, envelopment, ...]_
 - **military-operations** - The operational level of war from FM 3-0 for games: principles of war, operational art, lines of operation, culmination _[army, theory, shelf, page, refs, words, levels, objective, offensive, mass, maneuver, economy, force, unity, command, ...]_
 - **mod-diff** - Find what a mod or patch changed in any game and what got better or worse, by diffing exported tables _[export, game's, before, after, vanilla, match, rows, sort, row, removed, mixed, ai-only, score, field, weights, ...]_
@@ -81,6 +84,7 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 - **own-theories** - Build our own theories from everything we pull: claims notes while reading, theory files with evidence for and against, a test, and the user's ruling _[theory, theories, own theories, derived theory, claims, claims notes, hypothesis, evidence, Theory/Derived, ...]_
 - **photo-map** - Find out what is going on in any map game: identify UI vs map, zoom out, photograph the whole map, stitch (panorama.py), build the board. Use at the start... _[finds, screen, elements, first, borders, overlapping, steps, north, south, west, east, photos, picture, terrain, ...]_
 - **planning** - Make a detailed plan before non-trivial work, save it as a file (plan.py) and re-read and tick it as work goes _[should, referenced, start, step, decision, something, off-plan, what's, next, steps, they're, done, record, changes, ...]_
+- **pure-math-model** - Explain a simulation as pure math: total = sum of causes, each a product of terms (arrivals, hit chance, kill chance), no numbers; check the sim term by term _[pure math model, loss formula, identity, decomposition, terms, chance to hit, chance to kill, P(hit), P(kill|hit), ...]_
 - **rules-skills** - Turn a game's rules into a family of mechanics skills and guides (the method behind the Dominions 6 set) _[turns, numbered, plan, file, first, skill, mechanic, player, decides, pages, item, approves, extras, ticks, sources, ...]_
 - **save-scum** - Learning-only save and reload around tests to repeat them or undo a bad result _[dark, arts, before, afterwards, run, again, try, another, option, didn't, scumming, dubiously, form, cheating, ...]_
 - **scouting** - Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. Use at the start of every battle or... _[without, composition, positions, intent, ground, denying, same, whether, recon, unit, worth, hide, clock, reading, ...]_
@@ -93,14 +97,18 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 - **soviet-doctrine** - The Soviet school of operations and tactics for games (FM 100-2-1 and a CIA report): echelons, deep battle, norms. Use for Eastern Front or Cold War games... _[words, army, secret, field, manual, pu-48, military, theory, shelf, laws, principles, art, offense, normal, form, ...]_
 - **stream-panel** - A side window for recordings and streams: tracker on top (game, status, goals) and Claude's live log below _[right-hand, column, streamer, layout, mode, line, fields, such, place, turn, ticks, recent, events, session, timer, ...]_
 - **summarize-logic** - Write down what a text actually says, line by line and in order (code, a paper, a rules document), before judging or changing it _[summarize, summary, summarise, line by line, what it reads, how does this work, explain the code, logic report, ...]_
+- **templates** - Saved text templates as one short command (tpl): run a long shell command, print a text block, or insert lines at anchors in several files, {{var}} filled... _[tpl, template, templates, tpl.py, placeholder, var, variable, snippet, boilerplate, repeated text, repeated command, ...]_
 - **unit-combat-math** - Unit-versus-unit combat math for any game: hit chance, damage after armour, rounds to kill, both ways _[chain, round, judge, matchup, kills, whom, faster, measure, buff, debuff, saves, costs, stat, number, gang, because, ...]_
 - **unload** - Unload context: write a hand-off file, then clear or compact; find old context again with recall _[safely, state, next, steps, files, read, stretch, starts, small, without, loading, games, hand, off]_
 - **video-watch** - Read and watch local video files with video.py: info, transcript, frames at chosen times. YouTube URLs are refused (robots.txt and terms) _[yt-dlp, site, url, file, title, channel, length, chapters, description, uploader's, automatic, captions, clean, ...]_
 - **waiting-checklist** - Make a checklist document for work parked until something happens (game free, the user's go, a file) _[app, gives, answer, arrives, machine, available, start, cold, without, re-deriving, anything, writes, work's, folder, ...]_
 - **war-concepts** - Glossary of war concepts for games, triaged from Wikipedia's war index into what matters for play and design _[playing, designing, war-related, articles, local, copy, theory, wiki, matter, full, text, specific, weapons, ...]_
 - **war-language** - Translate a game's situation up into military terms (METT-TC, SALUTE, mission, intent), reason there, and back down into orders _[higher-order, warfare, games, going, game, units, squares, points, morale, bars, turns, oakoc, enemy, most-likely, ...]_
+- **wargame-design** - Scenario and wargame design: intent first then numbers, the user's AMBS design practices, reading another designer's numbers for intent, history versus tuning,... _[scenario design, wargame design, game design, designer intent, design intent, balance, balancing, victory conditions, ...]_
 - **wiki-scout** - Find and pull wikis, manuals and docs for a game or franchise as safe text (Wayback first) with scout.py _[wiki, wikis, wikipedia dump, dumppass, xml dump, multistream, scrape, scraping, fandom, wiki.gg, paradox wiki, ...]_
-- **worker-merge** - Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files,... _[merge, worker merge, agent merge, worktree, mkwt, wmerge, git merge-file, union merge, conflicts, toggle files, ...]_
+- **worker-management** - Run a fleet of worker agents day to day: the queue, the machine limit, starting, mid-run rule changes, restart and duplicate-session recovery, collisions,... _[worker management, manage workers, fleet, workers, agents, queue, capacity, RAM cap, memory, restart, ...]_
+- **worker-merge** - Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files,... _[mergeflow, merge tool, settle conflicts, line fix, merge, worker merge, agent merge, worktree, mkwt, wmerge, ...]_
+- **worker-model-choice** - Choose the model and effort for each worker agent (Fable, Opus, Sonnet, Haiku): prices, a job-to-model table, our trial results, and how to run and score a... _[model choice, which model, worker model, agent model, Fable, Fable 5.2, Opus, Opus 5.5, Sonnet, Sonnet 5.5, Haiku, ...]_
 - **write-skill** - How to write or rewrite a skill so it passes the checker and gets used: format, budgets, keywords, layout, where it goes _[required, folder, name, rules, frontmatter, description, most, characters, says, covers, contains, literal, phrase, ...]_
 - **ww2** - Hub for Second World War knowledge: where our WW2 sources, data and docs live, pulling more from the local Wikipedia dump, source grades, the nation rule _[ww2, wwii, world war 2, world war two, second world war, 1939, 1940, 1941, 1942, 1943, 1944, 1945, wehrmacht, ...]_
 - **ww2-air** - WW2 air war as we model it: air armies, Luftflotten, airfields as places, aircraft as counts, the sortie cycle, ground attack, Flak, maintenance, losses per... _[air war, luftwaffe, vvs, luftflotte 4, luftflotte 6, air army, 16th air army, 2nd air army, 17th air army, airfield, ...]_
@@ -330,6 +338,7 @@ Fast matcher: `python3 -I .claude/skills/check-skills/scripts/checkskills.py "TA
 
 ## Projects/Our Games/4x Game Engine
 
+- **engine4x-numbers** - Project standard for numbers in the 4X engine and our games: integers and fixed point, no floats in sim code, scales, widening, truncation, IntMath roots... _[no floats, fixed point, float, double, int, Int128, BigNat, big int, IntMath, ISqrt, square root, division, ...]_
 
 ## Projects/Our Games/Heresiarch
 

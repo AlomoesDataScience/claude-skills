@@ -53,3 +53,4 @@ Claude drafts and the user judges. List each theory in the Theories section of `
 economic-theory, military-doctrine, war-concepts (the source shelves), combat-models (worked test),
 engine4x-economy (the agents and markets test bed), wiki-scout and game-sources (where claims come from),
 logic-check (check a theory's argument).
+wargame-design (the user's AMBS design practices, each with a Fails when).

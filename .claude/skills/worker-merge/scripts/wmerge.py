@@ -13,6 +13,8 @@ features adding lines at the same spot keep both. Others report real conflicts (
 New untracked files: copied if MAIN lacks them; reported if MAIN already has a different file.
 A file whose added lines are ALL already in MAIN is skipped as 'already in' (guards against merging a worker twice,
 which union merge would otherwise duplicate).
+--resolve: conflict hunks where one side only ADDED lines to the base (diff3 view) are settled as the other side's lines plus
+          those added lines (before or after, as the adder placed them); interleaved changes stay conflicts. Reported per hunk.
 Default is a dry run (prints the plan). --apply writes, after copying every touched MAIN file to --backup (required).
 No args: print this help.
 """
@@ -30,6 +32,39 @@ def added_lines(base, theirs):
 def run(args, cwd=None):
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True)
 
+def resolve_hunks(text):
+    """Settle diff3 conflict hunks where one side only added lines. Returns (text, settled, left)."""
+    L = text.split("\n"); out = []; i = 0; settled = left = 0
+    def extra(x, base):
+        xs = [l.strip() for l in x]; bs = [l.strip() for l in base]
+        k = 0; pos = []
+        for j, l in enumerate(xs):
+            if k < len(bs) and l == bs[k]: pos.append(j); k += 1
+        if k < len(bs): return None
+        if not pos: return (list(x), [])
+        a, b = pos[0], pos[-1]
+        if pos != list(range(a, b + 1)): return None   # additions between base lines: interleaved
+        return (list(x[:a]), list(x[b + 1:]))
+    while i < len(L):
+        if not L[i].startswith("<<<<<<< "):
+            out.append(L[i]); i += 1; continue
+        try:
+            m = next(j for j in range(i, len(L)) if L[j].startswith("||||||| "))
+            e = next(j for j in range(m, len(L)) if L[j] == "=======")
+            z = next(j for j in range(e, len(L)) if L[j].startswith(">>>>>>> "))
+        except StopIteration:
+            out.extend(L[i:]); break
+        mine, base, work = L[i + 1:m], L[m + 1:e], L[e + 1:z]
+        w, mn = extra(work, base), extra(mine, base)
+        if w is not None:
+            out.extend(w[0] + mine + w[1]); settled += 1
+        elif mn is not None:
+            out.extend(mn[0] + work + mn[1]); settled += 1
+        else:
+            out.extend(["<<<<<<< main"] + mine + ["======="] + work + [">>>>>>> worker"]); left += 1
+        i = z + 1
+    return "\n".join(out), settled, left
+
 def main(a):
     if not a or a[0] in ("-h", "--help"):
         print(__doc__); return 0
@@ -43,6 +78,8 @@ def main(a):
         del a[i:j]
         return vals if many else (vals[0] if vals else None)
     union = set(UNION_DEFAULT) | set(opt("--union", True))
+    resolve = "--resolve" in a
+    if resolve: a.remove("--resolve")
     backup = opt("--backup"); base_dir = opt("--base"); work_dir = opt("--work")
     if base_dir:
         main_dir = a[0]; work = work_dir
@@ -79,10 +116,13 @@ def main(a):
             with tempfile.TemporaryDirectory() as t:
                 pb, pm, pw = (os.path.join(t, n) for n in ("base", "main", "work"))
                 open(pb, "wb").write(base); open(pm, "wb").write(mine); shutil.copy(w, pw)
-                args = ["git", "merge-file", "-p"] + (["--union"] if f in union else []) + [pm, pb, pw]
+                args = ["git", "merge-file", "-p"] + (["--union"] if f in union else (["--diff3"] if resolve else [])) + [pm, pb, pw]
                 r = subprocess.run(args, capture_output=True)
                 out = r.stdout; n = r.returncode
-                verdict = ("union merge" if f in union else "merged") if n == 0 else f"CONFLICTS {n}"
+                settled = 0
+                if n > 0 and resolve:
+                    txt, settled, n = resolve_hunks(out.decode("utf-8", "replace")); out = txt.encode("utf-8")
+                verdict = ("union merge" if f in union else ("merged" if not settled else f"settled {settled}")) if n == 0 else f"CONFLICTS {n}"
                 if n > 0: conflicts += n
         print(f"{verdict:14s} {f}")
         if apply:

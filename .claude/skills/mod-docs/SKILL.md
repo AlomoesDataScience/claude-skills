@@ -62,3 +62,4 @@ there), and add the object to the mod notes so it isn't looked up wrong again.
 ## Related skills
 learn-to-mod (making mods), manual-first (order of truth), generalize-learning (what goes up to generic),
 write-skill, skills-manager, game-sources, library-intake.
+wargame-design (reading a scenario's numbers for intent: check the mod first).

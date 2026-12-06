@@ -55,3 +55,4 @@ is `Theory/Sources/Game Design Theory/Balance of Power The 1990 Edition Manual.t
 ## Related skills
 engine4x-design (where it is applied), borrow-from-games (the parts bin), own-theories (claims and tests),
 war-concepts (deterrence, escalation), combat-models (the numbers behind military power).
+wargame-design (scenario intent, balance and tuning; the user's AMBS practices).

@@ -45,3 +45,9 @@ Run `check` after any documentation sweep and at the end of a task that wrote do
 
 ## Related skills
 skills-manager (split, index), write-skill, unload, archive-curator, cleanup, library-intake, planning, summarize-logic (code and paper read reports)., agent-standards (the doc-checker agent: a read-only stale-docs audit)
+
+## Contradictions between plans and docs (the user 2026-12-05: "set up a document finder to find contradictions in plans.")
+`python3 -I .claude/skills/doc-standards/scripts/contradict.py PATH... [--cap N] [--kinds items,status,answers,values,stands]`: read-only,
+cheap first pass: one item ID with two boxes in a section, a toggle called built and not built, a question label answered here and OPEN
+there, one CamelCase setting or army hHour with two values, "Where it stands" blocks with different HEAD or FAIL counts. Hits are leads:
+read both lines; fix by marking the old line superseded (never delete). Meaning-level contradictions: the doc-checker agent (item 5).

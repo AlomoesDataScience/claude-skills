@@ -1,0 +1,27 @@
+#
+# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+#
+Sitemap: https://earthworks.stanford.edu/sitemap.xml
+
+User-agent: *
+Crawl-delay: 10
+Disallow: /catalog/range_limit
+Disallow: /catalog/facet
+Disallow: /catalog.rss
+Disallow: /catalog.atom
+Disallow: /*?f[*
+Disallow: /?f[*
+Disallow: /?*&f[*
+Disallow: /catalog.html?f[*
+Disallow: /catalog.html?f[*
+Disallow: /catalog.html?*&f[*
+Disallow: /catalog.html?f%5B*
+Disallow: /catalog.html?f%5B*
+Disallow: /catalog.html?*&f%5B*
+Disallow: /*?bbox*
+Disallow: /suggest
+Disallow: /search_history
+Disallow: /catalog/*/email
+Disallow: /catalog/*/sms
+Disallow: /catalog/*/metadata
+Disallow: /restricted/

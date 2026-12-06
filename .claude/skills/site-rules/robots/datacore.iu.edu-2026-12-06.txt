@@ -1,0 +1,27 @@
+User-agent: GoogleOther
+Disallow: /catalog
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: TurnitinBot
+Disallow: /
+
+User-agent: GPTBot 
+Disallow: /
+
+User-agent: *
+Disallow: /downloads/
+Disallow: /concern/data_sets/*/zip_download
+Disallow: /concern/data_sets/*/globus_download_add_email
+Disallow: /provenance_log_zip_download
+Disallow: /single_use_link/
+Disallow: /sda/request/
+Disallow: /exporters/
+Disallow: /importers/
+
+User-agent: *
+Crawl-delay: 10

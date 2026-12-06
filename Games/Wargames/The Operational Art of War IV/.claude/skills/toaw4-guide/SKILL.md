@@ -10,15 +10,35 @@ Status 2026-11-03: installed version **4.1** (readme 4.1.0.40) - update notes ov
 **SOURCES.md** (source-triage: which document for what, read order). **COMMANDS.md** = keys, screens, menus,
 options and the danger list from the manual (not yet checked in game). Not played yet.
 
-**Launch on Claude's virtual screen: NOT WORKING YET (2026-11-03).** Steam launch option set (game-ui recipe).
+**Launch on Claude's virtual screen: WORKS (2026-12-05).** The AutoPlay Media Studio launcher (autorun.exe, "Gamemenu")
+draws pure black on Xephyr, so skip it: `bgplay.py steam 792660 --env ~/.cache/game-ui/toaw-direct.sh`. The wrapper is the last
+word of the steam-env line, so `env` runs it with Steam's command as arguments; it swaps `.../autorun.exe` for `.../Opart 4.exe`
+and execs. The user's Steam settings are untouched (the usual bgplay launch option only). Window "The Operational Art of War",
+1400x874 at +4+36 on :5 (WineD3D, llvmpipe + VirtualGL). The user: "Oh yeah we had to do some shenanigans to get it to work."
+Running `proton run` or the prefix's wine outside Steam's runtime fails (exit 1; fontconfig "out of memory").
+Old status, as it was: **NOT WORKING YET (2026-11-03).** Steam launch option set (game-ui recipe).
 `bgplay.py steam 792660` (GPU and `--nogpu`) brings up the Game Menu launcher (autorun.exe, 900x550 at
 506,225, plus hidden "Debug" and "Steam" windows) but the screen grab of it is pure black; the user saw the launcher
 pop up and close several times (my relaunches). Running `Opart 4.exe` directly with `proton run` exited with
 code 1 at once. Next: ask the user where he saw it (the Claude game screen window or his desktop); try the launcher
 with `BGPLAY_VGL=egl`, and a Proton log (`PROTON_LOG=1`); try `proton run` with the Steam runtime env.
 
+## Graphics
+Terrain tile sheets (one per terrain layer) and equipment icons are in the install's `Graphics/`, per-scenario art in
+`Graphics Override/` (the user 2026-12-05). Names and the slot link: DUMP-FORMAT.md, "Terrain graphics".
+
+## Data formats and checks
+`EQUIPMENT-FORMAT.md`: how equipment is stored (each scenario carries its own 5,000-item database), joined (XML lines by NAME,
+replacements by index+1) and how it breaks. `GREAT-WAR-OOB-CHECK.md`: the Great War's Aug 1914 armies vs the offline Wikipedia
+(70 % match, fudges listed). Reader: `scripts/toawxml.py` (summary, units, events, map with slot names, equipment, eqp, schedule, replacements).
+
+## Editor menus
+`EDITOR-MENUS.md`: every top-left menu item of the Scenario Editor (seen in game 2026-12-05), what it does, page, danger.
+For data: File > Save Game(XML) As... (whole scenario as XML) and Dump Scenario As... (text dump).
+
 ## Files here (SOURCES.md rates them; Whatsnew 4.1 and the 4.1 readme copied from the install 2026-11-03) (all in `Manuals/` since the user's reorganisation; mod scenarios in `Modded Scenarios/`)
 
+- **Scenario data (2026-12-05):** `DUMP-FORMAT.md` (the .gam XML and the Scenario Dump decoded, code by code, with sources), `scripts/toawxml.py` (summary, units, events, map, equipment, schedule, replacements; iterparse), `GREAT-WAR-1914-18.md` (Falotti's Great War scenario read for design: event engine, levers, lessons; dumps in `Dumps/`).
 - `Operational Art of War manual EBOOK.pdf` (176 pages, bookmarked, PDF page = printed page) and
   its `.txt`: **the TOAW IV manual, the main source**. `... TO PRINT.pdf` is damaged (no trailer,
   pdfinfo fails): use the EBOOK.
@@ -95,3 +115,10 @@ game's scenario folder when the user wants to play it (check what is inside firs
   rules -> effects, victory -> end state, task -> game actions.
 - combat-models: The user's land salvo system and Lanchester (concentrate; make fights square when stronger, linear when weaker). air: sorties as salvos, interception, air supremacy/interdiction/close air support (war-concepts).
 - ww2 and ww2-eastern-front: the WW2 skill group (our Kursk data and sources; panzerworld and manoftin files here).
+
+- Source use (the user 2026-12-05): some TOAW scenarios carry a complete, well-researched WW2 OOB; usable as an OOB source (units, parents, places, dates) for the 4X engine. Their equipment stats are operational abstractions: never use them as tactical stats. The user picks which scenarios are best researched.
+- The user 2026-12-05: "scenario designers in TOAW IV often fudge numbers to get appropriate results." So a TOAW OOB is a lead, cross-checked row by row against a historical source; its numbers are never data.
+- The user 2026-12-05, later the same day (refines the line above; "never data" is superseded): "we can technically use TOAW as data, the numbers are just tuned relative for effect a lot of the time." So TOAW numbers are usable as ratios inside one scenario once the mechanism is known; equipment stats still never as tactical stats. Method and lever table: wargame-design (TOAW-TUNING.md).
+
+## Related skills
+wargame-design (how TOAW designers tune numbers for effect and how to read a scenario for intent: its TOAW-TUNING.md; the user 2026-12-05 "we can technically use TOAW as data, the numbers are just tuned relative for effect"), ww2-eastern-front (Kursk OOB to check a scenario against).

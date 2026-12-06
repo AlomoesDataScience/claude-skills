@@ -54,3 +54,4 @@ map tools on the real map, the wading test (own game only), parked from dom6-fin
 ## Related skills
 planning (the plan it comes from), user-todo (his side), hand-back, idle-view, delegate (acting alone),
 commit-only-when-certain memory, skills-manager.
+checklists (build checklists: parts built / partly / missing, ticked after a task or merge; not parked work).

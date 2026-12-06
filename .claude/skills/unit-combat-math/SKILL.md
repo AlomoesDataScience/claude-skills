@@ -54,5 +54,5 @@ For Dominions use the game's own simulator first (dom6-spells `spells.py melee`:
 damage types, buffs); this tool is for other games, quick what-ifs and designing our own combat.
 
 ## Related skills
-dice-math, combat-models, battle-tactics, dom6-combat-math, dom6-supercombatants, dom6-thugs, fog2m-guide,
+dice-math, combat-models, battle-tactics, dom6-combat-math, dom6-supercombatants, dom6-thugs, fog2m-guide,, pure-math-model (explain a sim total as an identity of hit and kill terms)
 borrow-from-games (combat systems for our games).
