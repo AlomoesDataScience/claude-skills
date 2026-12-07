@@ -19,7 +19,8 @@ def files(root):
         ds[:] = [x for x in ds if x not in SKIP]
         for f in fs:
             if f.endswith(".md"): yield os.path.join(d, f)
-    mem = os.path.expanduser("~/.claude/projects/-home-alomoes-Desktop-AI-Development/memory")
+    # the auto-memory folder: ~/.claude/projects/<workspace path with / as ->/memory (derived, so no user name is written here)
+    mem = os.path.join(os.path.expanduser("~/.claude/projects"), re.sub(r"[^A-Za-z0-9]", "-", root), "memory")
     if os.path.isdir(mem) and not root.startswith(mem):
         for f in os.listdir(mem):
             if f.endswith(".md"): yield os.path.join(mem, f)
