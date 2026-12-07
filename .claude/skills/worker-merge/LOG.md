@@ -98,3 +98,8 @@ Status: active (2026-12-04). One entry per problem: what happened, the fix, wher
   asked. I had forbidden pgrep -f to workers and used it myself.
 - Fix: stopped by its task id. Rule (for me too, not only workers): never pgrep -f in a wait; wait on a done file or a PID
   (`while kill -0 PID`), and give every wait a timeout. Every background wait I start gets checked at the end of the turn.
+
+## 2026-12-06: reused job slug (ui1) caught by the slug-clash stop
+- What: I briefed a UI audit as "ui1"; ui1 was yesterday's UI rebuild job. The worker found agent-notes/ui1.md, stopped as briefed,
+  wrote nothing. The poka-yoke worked; the cause was mine (no slug check before spawning).
+- Fix: before any spawn, `ls .claude/agent-notes/SLUG.md` must fail (slug unused). Restarted as uiaudit1.

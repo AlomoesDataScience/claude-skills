@@ -22,7 +22,9 @@ def events(path, since):
         try: d = json.loads(line)
         except Exception: continue
         ts = d.get("timestamp", "")
-        if since and ts and ts < since: continue
+        # if since and ts and ts < since: continue   ... as it was (2026-12-06 audit: dropping earlier events also dropped
+        # skills loaded before --since but still in context, so the rate read 1 %)
+        d["_before"] = bool(since and ts and ts < since)
         yield d
 
 def hint_names(text):
@@ -69,7 +71,7 @@ def main():
             att = d.get("attachment") or {}
             if att.get("type") == "hook_additional_context":
                 text = " ".join(att.get("content") or [])
-                for name, folder in hint_names(text):
+                for name, folder in ([] if d.get("_before") else hint_names(text)):
                     hints += 1; per[name][0] += 1; hinted_recent.add(name)
                     if folder: noise[folder] += 1
                     if name in loaded: honoured += 1; per[name][1] += 1

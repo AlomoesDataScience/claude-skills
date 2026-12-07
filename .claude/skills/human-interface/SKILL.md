@@ -44,6 +44,11 @@ understandable." Background: memory the user-is-human (one track at a time; meta
    write to cut down on documentation reading, because I can write way faster than I can read"): each file written or changed
    gets one to three lines in the reply saying what it now says, so the file is for reference, not required reading.
 
+9. **Even out the human's load** (the user 2026-12-06: monotony fatigue, and "left to sit and twiddle my thumbs while stuff builds"):
+   rotate the kinds of task that reach him (decide, read, design, test; never three alike in a row), and whenever a long run
+   starts, give him the next prepared item in the same reply. Open the specific docs to read, in order, with why; never just an
+   index to navigate.
+
 ## Guarding against LLM fatigue (mine and workers')
 1. Keep the working context small (context-hygiene): capped outputs, sections not whole files, batch calls.
 2. Put the rules that matter where they are re-read: skills loaded per step, WORKING.md, the hook's reminders; never rely on an
