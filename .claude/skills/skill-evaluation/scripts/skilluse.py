@@ -43,7 +43,8 @@ def loads_in(d):
         inp = c.get("input") or {}
         if c.get("name") == "Skill" and inp.get("skill"): out.append(inp["skill"].split(":")[-1])
         s = json.dumps(inp)
-        for m in re.finditer(r"skills/([a-z0-9-]+)/SKILL\.md", s): out.append(m.group(1))
+        # for m in re.finditer(r"skills/([a-z0-9-]+)/SKILL\.md", s): out.append(m.group(1))   ... as it was
+        for m in re.finditer(r"([a-z0-9-]+)/SKILL\.md", s): out.append(m.group(1))   # 2026-12-06 audit: relative paths and writes count (the text is in context)
     return out
 
 def main():
