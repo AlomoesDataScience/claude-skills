@@ -59,3 +59,4 @@ worker-merge/LOG.md.
 agent-standards (spawn rules, briefs), worker-merge (worktrees, merging, LOG.md), micro-tests (how workers test), checklists
 (tick rows after a merge), solve-once, context-hygiene.
 worker-model-choice (which model and effort per job; model trials)
+priority (queue order), process-evaluation.

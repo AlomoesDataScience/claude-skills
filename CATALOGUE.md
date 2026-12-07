@@ -8,6 +8,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | abc-notation | generic | ABC music notation: read and write tunes as plain text (header fields, notes, lengths, chords, voices, MIDI programs) and check bar lengths with abccheck.py. |
 | agent-standards | generic | Standards for running Claude subagents with Claude as coordinator: when to spawn, briefs, isolation, one writer per file, shared-machine etiquette, reviewing reports, the defined agents (doc-checker). |
 | archive-curator | generic | Turn archived Claude Code sessions into lasting knowledge (skill edits, new skills, memory, BACKLOG, plans) and track which sessions are done with curate.py. |
+| archive-dive | generic | Find what we had before, with proof: state the question, search archives in trust order (ledger, docs, the user's words, session recall, pastes, git), read narrow, cite, check it still holds. |
 | army-log | generic | Read and log both armies every wargame turn (one CSV per side), then evaluate losses, cohesion, combat power and force ratios with armylog.py. |
 | balance-of-power-method | generic | Crawford's Balance of Power reasoning as our design method: outline every model, few quantities with named causes, pressures not scripts, judge by the record (import = stake x care). |
 | battle-tactics | generic | How Claude plans and fights tactical battles in any wargame: The user's turn method, the planning questions, general principles, per-game notes. |
@@ -21,7 +22,9 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | compaction-review | generic | Review right after a context compaction or summary: reload skills, re-read plans and the project doc, read the user's own words (userwords.py, queued messages too), fix gaps, then act. |
 | context-audit | generic | Measure where Claude Code's context and usage go from the session transcripts (ctxaudit.py): requests, context size, compactions, tokens by source. |
 | context-hygiene | generic | Working rules that keep context small: OCR over screenshots, crops, batched calls, capped outputs, sections not whole files. |
+| continuous-improvement | generic | Continual improvement the ISO 9001 way: plan-do-check-act, nonconformities with corrective action and verification, scheduled reviews, and re-checking old fixes when conditions change. |
 | counterfactual-testing | generic | Prove a simulation is built right with what-if checks: change one cause, name the direction before running, symmetry first, a list per system phrased by mechanism. |
+| data-archival | generic | Archive data so it stays findable and trusted: what to keep, where, a MANIFEST.jsonl with provenance, date, sha256 and why kept, never editing or deleting, indexed for archive-dive. |
 | delegate | generic | Acting as the user's delegate when he hands over control: mission command, self-review checklist, certainty test, decision log, hand-back. |
 | dice-math | generic | Exact dice odds for any game with dice.py: sums, keep-highest, exploding and open-ended dice, re-rolls, opposed rolls, chance to hit a target. |
 | discord-logs | generic | Read the user's Discord history from Discord's data export zip into per-channel logs and a searchable database (discordlogs.py). |
@@ -33,8 +36,10 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | game-setup | generic | Get a game running properly for Claude (bgplay, Steam launch options, windowed mode, GPU, logs) and parse its UI by hovering every element. |
 | game-sources | generic | Turn a game's manuals and wikis into searchable page-numbered text and list the user's Steam library (steamlib.py). |
 | game-ui | generic | Drive any game or app window on the X11 desktop or the background bgplay screen: shots, clicks, keys, typing, plus Tesseract OCR. |
+| gap-audit | generic | Audit what a model is missing: list what the sources require, map each to code (built, stub, missing, wrong), bound each gap's effect through the identity, rank the queue by distortion. |
 | generalize-learning | generic | When and how to lift a lesson from a game-specific skill into a generic one, and what stays game-specific. |
 | hand-back | generic | Lock the user's input while Claude drives the virtual screen and hand control back the moment it is done, screen left as he had it. |
+| human-interface | generic | Hand work to a human without overloading either side: answer first, chunks of four, one decision per question with a default, plain words, and guards against LLM fatigue (context overload). |
 | idle-view | generic | Where to leave a game's camera and mouse while Claude is idle so the screen looks natural for viewers and recordings. |
 | install-windows-games | generic | Install Windows games (GOG offline installers, setup.exe) and GOG Linux .sh installers into Lutris, one Wine prefix each (wininstall.py). |
 | learn-from-tutorials | generic | Learn any game through its built-in tutorials, lessons and hint modes: play every lesson, read each prompt as a rule, write it down. |
@@ -52,25 +57,37 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | military-operations | generic | The operational level of war from FM 3-0 for games: principles of war, operational art, lines of operation, culmination. |
 | mod-diff | generic | Find what a mod or patch changed in any game and what got better or worse, by diffing exported tables. |
 | mod-docs | generic | Keep modded games apart from vanilla: find the mods and versions first, one folder per mod, check the mod before quoting numbers. |
+| model-building | generic | Build a simulation model: identity first, mechanisms not scripts, every term sourced or banded, calculate what is calculable, aim counterfactuals at the model's breaking points. |
 | move-phases | generic | Give a turn's movement in phases (main body, extension pass, final check), verifying each before the next. |
 | obs-record | generic | Record Claude's gameplay with OBS Studio (flatpak) via its UI and WebSocket (obs.py): start, stop, pause while thinking. |
 | own-theories | generic | Build our own theories from everything we pull: claims notes while reading, theory files with evidence for and against, a test, and the user's ruling. |
+| performance-evaluation | generic | Evaluate a model against history and our own work: a standing scorecard with bands, each gap tied to its term, seeds and run hashes, regressions, prediction calibration. |
 | photo-map | generic | Find out what is going on in any map game: identify UI vs map, zoom out, photograph the whole map, stitch (panorama.py), build the board. |
 | planning | generic | Make a detailed plan before non-trivial work, save it as a file (plan.py) and re-read and tick it as work goes. |
+| priority | generic | Choose what to work on next by time-to-ship and quality: force multipliers first, then the path to a playable visible product, then depth, tuning last; state the call and what waits. |
+| process-documentation | generic | Document how we work as process cards: trigger, inputs, steps, outputs, owner, records, checks and measures, with dated changes, in .claude/processes/. |
+| process-evaluation | generic | Evaluate how a process turns time into shipped quality: work by priority tier, visible-product rate, lead time, rework, waiting, the bottleneck, from transcripts, git and ledger. |
 | pure-math-model | generic | Explain a simulation as pure math: total = sum of causes, each a product of terms (arrivals, hit chance, kill chance), no numbers; check the sim term by term. |
 | rules-skills | generic | Turn a game's rules into a family of mechanics skills and guides (the method behind the Dominions 6 set). |
 | save-scum | generic | Learning-only save and reload around tests to repeat them or undo a bad result. |
 | scouting | generic | Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. |
 | screening | generic | Generic screening for any tactics or strategy game: The user's definition, what screens do, placement, when to pull back. |
 | site-rules | generic | What each website we pull from allows bots: robots.txt and bot policy per host, dated copies, sitecheck.py for User-Agent collisions and path verdicts. |
+| skill-adherence | generic | Hold myself to the skills on a schedule: the hook requests an audit every 15 real prompts (skilluse.py); each relevant miss gets a why and fix; the user gets the rate. |
+| skill-debugging | generic | Bug-fix a skill not used as designed: classify the miss (not triggered, not loaded, not followed, wrong result, stale, conflict), find the root cause in the skill or system, then probe solutions. |
+| skill-evaluation | generic | Evaluate whether a skill does what it was made for: triggers right, gets loaded, gets followed, produces the intended result; measured from transcripts (skilluse.py) and scenario tests. |
 | skill-sync | generic | Keep skills current with the skills they learn from, and move files in and out of skills (sync.py). |
 | skills-manager | generic | Manage Claude's skills: route a task to skills, list, check budgets, make, import, disable, and generate the routing INDEX.md (skills.py). |
+| solutions-probe | generic | Probe solutions before fixing: for a problem with a known cause, list three or more fixes with mechanism, cost, risk, cheap test and Fails-when; rank by expected value; test the decisive one first. |
 | solve-once | generic | Fix problems from the source, once: read all the logic in order, check it, then test only written hypotheses drawn from specific lines, not run-and-patch loops. |
 | source-triage | generic | Sort which of a game's documents are worth reading and in what order when a pile is dropped. |
 | soviet-doctrine | generic | The Soviet school of operations and tactics for games (FM 100-2-1 and a CIA report): echelons, deep battle, norms. |
 | stream-panel | generic | A side window for recordings and streams: tracker on top (game, status, goals) and Claude's live log below. |
 | summarize-logic | generic | Write down what a text actually says, line by line and in order (code, a paper, a rules document), before judging or changing it. |
 | templates | generic | Saved text templates as one short command (tpl): run a long shell command, print a text block, or insert lines at anchors in several files, {{var}} filled per call, every expansion logged. |
+| thought-experiment | generic | Find logical bugs before running anything: walk a skill, rule or design through concrete scenarios (normal, edge, conflict, adversarial, ignored, scale), trace each step, record contradictions and gap |
+| tradeoff-analysis | generic | Judge whether a change is worth it: what it saves against what it costs (context per turn, upkeep, routing noise, conflicts, attention), both measured; keep, shrink or drop. |
+| truth-tables | generic | Design what an event does as a truth table: inputs to states and recovery costs plus a friction cascade of non-lethal breaks, then collapse it into composable per-part terms. |
 | unit-combat-math | generic | Unit-versus-unit combat math for any game: hit chance, damage after armour, rounds to kill, both ways. |
 | unload | generic | Unload context: write a hand-off file, then clear or compact; find old context again with recall. |
 | video-watch | generic | Read and watch local video files with video.py: info, transcript, frames at chosen times. |
@@ -79,6 +96,8 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | war-language | generic | Translate a game's situation up into military terms (METT-TC, SALUTE, mission, intent), reason there, and back down into orders. |
 | wargame-design | generic | Scenario and wargame design: intent first then numbers, the user's AMBS design practices, reading another designer's numbers for intent, history versus tuning, OOB checks, TOAW scenarios as data. |
 | wiki-scout | generic | Find and pull wikis, manuals and docs for a game or franchise as safe text (Wayback first) with scout.py. |
+| work-appraisal | generic | Appraise work on four axes scored 1-5 against fixed anchors with evidence: difficulty, skill (how well done), value (time and quality gained), wonder (would an expert ask 'how?'). |
+| work-ledger | generic | Document what we build, find, break and predict in one machine-checked ledger (ledger.py): evidence pointers into code, toggle claims, measures, history; status verified, docs generated. |
 | worker-management | generic | Run a fleet of worker agents day to day: the queue, the machine limit, starting, mid-run rule changes, restart and duplicate-session recovery, collisions, finishing, A/B model trials. |
 | worker-merge | generic | Prevent and resolve merge problems when several worker agents change one codebase: file ownership, base worktrees (mkwt.sh), shared registry files, three-way merge (wmerge.py), the problems log. |
 | worker-model-choice | generic | Choose the model and effort for each worker agent (Fable, Opus, Sonnet, Haiku): prices, a job-to-model table, our trial results, and how to run and score a model trial. |

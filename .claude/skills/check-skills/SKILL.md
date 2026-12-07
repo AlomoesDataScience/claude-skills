@@ -47,3 +47,4 @@ Routes table at the start of a task; load from the row only what the current ste
 
 ## Related skills
 skills-manager (route, index, check), write-skill, generalize-learning, skill-sync.
+skill-adherence (the scheduled audit in the hook), skill-evaluation (skilluse.py).

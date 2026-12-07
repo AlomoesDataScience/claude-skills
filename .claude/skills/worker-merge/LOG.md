@@ -82,3 +82,19 @@ Status: active (2026-12-04). One entry per problem: what happened, the fix, wher
   method was taken after a script checked every line of main's method appears in it (live or commented). Backups in premerge-mf/lag1b-manual.
 - Rule: when resuming a merged worker, make a fresh worktree (mkwt.sh SLUGb) from main instead, or expect this and check the union files'
   methods for twins.
+
+## 2026-12-06: a union merge resurrected a replaced default (lethal2 after the mem1 flip)
+- What: lethal2's worktree was made before TAC_MEM1's default was flipped on (a line REPLACED in Program.cs and UiOptions.cs). Its
+  union merge of those registry files re-added the old "default off" lines next to the new ones. UiOptions failed to build (duplicate
+  field); Program.cs built fine and would have silently set Mem1On back to OFF (the later assignment wins).
+- Fix: diff each union file against the premerge backup and look for added lines not belonging to the worker
+  (diff BACKUP/FILE FILE | grep '^>' | grep -v SLUG); comment them out. Rule: after flipping any default (mergeflow fix), every
+  worker whose worktree predates the flip needs this check at merge. PROPOSAL: mergeflow merge prints "foreign added lines" per
+  union file automatically.
+
+## 2026-12-06: my own wait loop ran 4 h for nothing (the user: "You have a shell running. Why?")
+- What: a background wait `until [ -s FILE ] && ! pgrep -f "mergeflow.py check"; do sleep 15; done`. pgrep -f matches its OWN
+  bash command line (which contains "mergeflow.py check"), so the loop could never end. It ran from ~17:50 to ~22:00 until the user
+  asked. I had forbidden pgrep -f to workers and used it myself.
+- Fix: stopped by its task id. Rule (for me too, not only workers): never pgrep -f in a wait; wait on a done file or a PID
+  (`while kill -0 PID`), and give every wait a timeout. Every background wait I start gets checked at the end of the turn.

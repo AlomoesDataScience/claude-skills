@@ -12,6 +12,15 @@ it for various other wars, from antiquity to cold war to ww1 to napoleon to medi
 counterfactual testing." First worked example: the 4X engine's air combat (Kursk 1943.md "Counterfactuals to prove air combat is
 built right"), where the symmetry check found an order-of-processing bug on its first run.
 
+## Purpose: push the model, don't confirm the algebra (the user 2026-12-06, rule; supersedes reading this skill as "test every cause")
+"The point of counterfactuals is to push the model, not test whether the game results says increasing accuracy of shooting rifles
+kills more people. We know that, we can literally calculate how much change is expected 1:1 perfectly. It's nonsense to sit here
+testing random things." So: a change whose effect follows from one term of the identity is CALCULATED and checked with a unit
+check on that term (seconds, exact). Counterfactual runs are kept for what the algebra can't give: interactions, thresholds,
+historical divergence from causes, adversarial breaks, extremes and absences, stability (model-building section 3). Symmetry stays
+first (an order bug is not computable from any term). The direction-only checks below remain valid as cheap code checks, not as
+proof the model is right.
+
 ## Why
 A feature test says "it runs". A counterfactual says "it responds to its causes the way the world does". A model can pass every
 feature test and still have a cause that does nothing (height not paying in a dogfight) or a hidden bias (the first-listed side
@@ -96,10 +105,12 @@ Fails when: the end point is noisier than the effect (more seeds or a smaller sc
 - A cause matters only at scale (operational reach, attrition over days): a small fight cannot show it; use a scenario run.
 
 ## Related skills
+model-building (what to push and why; calculate what is calculable), performance-evaluation, work-ledger.
 solve-once (hypotheses before runs), logic-check (sanity checks on a formula), combat-models (Lanchester and salvo directions),, pure-math-model (explain a sim total as an identity of hit and kill terms)
 engine4x-tactical and engine4x-dev (where the checks live), failure-clauses (every theory's Fails when), own-theories.
 wargame-design (symmetric test first in scenario design; the user's AMBS mirror test).
 micro-tests (run checks as small named groups)
+truth-tables (outcomes as states and recovery costs, not HP; collapse to composable terms)
 
 ## Unknown inputs are bands, not numbers (the user 2026-12-06, rule)
 The user, on paper establishment vs real strength: "We solve this by counterfactual testing. There's other ways of handling it for sure,

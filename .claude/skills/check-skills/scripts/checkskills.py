@@ -51,8 +51,11 @@ def hits_prefix(tw, nw):
 def skills():
     out = []
     for d, ds, fs in os.walk(ROOT):
+        # ds[:] = [x for x in ds if x not in (".git", "node_modules", "__pycache__", "skills-disabled", "illwiki",
+        #                                     "retired", "Manuals", "data")]   ... as it was (2026-12-06)
+        # 2026-12-06 (skilluse.py audit): worker worktrees hold copies of project skills; they were hinted 247 times as duplicates
         ds[:] = [x for x in ds if x not in (".git", "node_modules", "__pycache__", "skills-disabled", "illwiki",
-                                            "retired", "Manuals", "data")]
+                                            "retired", "Manuals", "data", "worktrees")]
         if os.path.basename(os.path.dirname(d)) == "skills" and "SKILL.md" in fs \
                 and os.path.basename(os.path.dirname(os.path.dirname(d))) == ".claude":
             try:
@@ -90,6 +93,39 @@ def rank(task, cwd=None, n=8):
     return res[:n]
 
 
+ADH_EVERY = 15   # real (non-notification) prompts between skill-adherence audits
+
+def adherence_due(data=None):
+    """Every ADH_EVERY real prompts, ask for the skill-adherence audit (skill-adherence skill). State in .claude/state/.
+    Per session (thought-experiment 2026-12-06: one shared counter let parallel sessions trip each other's audits, and
+    "latest" could pick another session's transcript)."""
+    data = data or {}
+    sid = re.sub(r"[^A-Za-z0-9-]", "", str(data.get("session_id", "")))[:40] or "nosession"
+    st = os.path.join(ROOT, ".claude", "state", f"adherence-{sid}.json")
+    try:
+        s = json.load(open(st))
+    except Exception:
+        s = {"count": 0, "last": ""}
+    s["count"] = s.get("count", 0) + 1
+    due = s["count"] >= ADH_EVERY
+    if due:
+        last = s.get("last", ""); s["count"] = 0
+        import datetime
+        s["last"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    try:
+        os.makedirs(os.path.dirname(st), exist_ok=True); json.dump(s, open(st, "w"))
+    except OSError:
+        return ""
+    if not due:
+        return ""
+    since = f" --since {last}" if last else ""
+    tp = data.get("transcript_path") or "latest"
+    return (" SKILL ADHERENCE AUDIT DUE (every %d prompts; skill-adherence skill): after this step, run "
+            "python3 -I .claude/skills/skill-evaluation/scripts/skilluse.py '%s'%s, name each relevant skill that was hinted "
+            "and not loaded or loaded and not followed, say why in one line each, fix the cause (skill-debugging), and tell the user "
+            "the rate in one line." % (ADH_EVERY, tp, since))
+
+
 def hook():
     try:
         data = json.load(sys.stdin)
@@ -103,13 +139,19 @@ def hook():
     rule = ("check-skills (ON, 2026-11-17): before acting, load every skill that fits this step (Skill tool, or Read "
             "SKILL.md for [folder] skills) and follow it. Skills already loaded in this context need no reload; after "
             "a compaction they count as not loaded. Context rules: context-hygiene.")
-    hits = rank(prompt, cwd, n=5) if prompt else []
+    # hits = rank(prompt, cwd, n=5) if prompt else []   ... as it was (2026-12-06)
+    # 2026-12-06 (skilluse.py audit: honour rate 9 %, much of it noise): background-task notifications are not tasks;
+    # matching their boilerplate hinted dom6/obs-record/waiting-checklist hundreds of times. No hints for them.
+    notif = "<task-notification>" in prompt or "[SYSTEM NOTIFICATION" in prompt or prompt.lstrip().startswith("Another Claude session sent a message")
+    hits = rank(prompt, cwd, n=5) if prompt and not notif else []
     if hits:
         rule += " Likely matches: " + ", ".join(f"{h[1]}" + (f" [{h[2]}]" if h[2] != "." else "") for h in hits) + "."
         # 2026-11-16: folder skills are often not in the Skill tool's list ("Unknown skill", tried 6 times);
         # say up front to Read them, so no call is wasted
         if any(h[2] != "." for h in hits):
             rule += " [folder] skills: Read <folder>/.claude/skills/<name>/SKILL.md, not the Skill tool."
+    if ev == "UserPromptSubmit" and prompt and not notif:
+        rule += adherence_due(data)   # 2026-12-06 the user: skills used "on a scheduled timer every so often" (skill-adherence)
     if ev == "SessionStart" and data.get("source") in ("clear", "compact"):
         # the user 2026-11-17: "You also need a skill to say ah compaction, let's review."
         rule += " Compaction/clear: run the compaction-review skill FIRST, before any change."

@@ -79,3 +79,4 @@ verbatim in `plans/pastes/`, grade it C, check its arithmetic before use.
 combat-models (the user's land salvo system: the reference chain; Hughes), counterfactual-testing (one cause at a time, helmet and Wald traps), combat-models (Lanchester, salvo), unit-combat-math (hit,
 then damage after armour), dice-math (exact odds), logic-check (units, both sides of a transfer), solve-once (hypotheses before
 runs), failure-clauses memory (every theory needs a Fails when), engine4x-tactical.
+truth-tables (outcomes as states and recovery costs, not HP; collapse to composable terms)

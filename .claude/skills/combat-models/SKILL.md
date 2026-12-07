@@ -123,3 +123,4 @@ ww2-armour and ww2-air (WW2 penetration and sortie salvos), balance-of-power-met
 scouting (finding them first = firing first), borrow-from-games and the 4X engine design (combat
 resolution), military-theory shelf (the user's space-warfare essay).
 wargame-design (scenario balance, tuning for effect, TOAW numbers as relative data).
+truth-tables (outcomes as states and recovery costs, not HP; collapse to composable terms)

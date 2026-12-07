@@ -58,6 +58,12 @@ Budgets (context cost review, 2026-11-09 - the listing is re-sent nearly every t
 - In my own words: no pasted wiki text, and purchased manuals stay local (cite the pages).
 - No secrets, and none of the user's NSFW games, anywhere.
 
+## 4a. Transferable (the user 2026-12-06, rule)
+"I intend for this skills list to be entirely transferable to any LLM of sufficient intelligence and capacity." So write the method
+in model-neutral words (what to do and why, checks, Fails-when); put tool names, paths and harness features (hooks, the Skill tool,
+subagents) in a "Per environment" or "Per project" section, as examples of how this setup does it. A skill whose method only works
+with one vendor's tool is a stub.
+
 ## 5. Scripts
 - Put them in `<skill>/scripts/`, each with a module docstring that gives usage (the `__doc__` is
   printed with no args).
@@ -85,3 +91,4 @@ python3 -I .claude/skills/skills-manager/scripts/skills.py intake run NAME   # .
 ## Related skills
 skills-manager (new/check/index/route/import), generalize-learning (what goes generic vs game),
 learn-to-play / learn-to-mod (where most game skills come from), planning.
+skill-evaluation (does it work: four checks), thought-experiment (logic bugs before use), work-appraisal.

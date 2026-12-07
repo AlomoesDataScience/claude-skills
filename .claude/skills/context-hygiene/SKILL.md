@@ -89,3 +89,4 @@ routing, budgets, archive, review and cleanup tools); run after changing any of 
 ## Related skills
 unload, context-audit, check-skills, game-ui (`text`, `read`, `shot --box`), loading-screens, templates (`tpl`: repeated text as one call).
 micro-tests (small named checks keep test output small)
+human-interface (LLM fatigue: context overload).

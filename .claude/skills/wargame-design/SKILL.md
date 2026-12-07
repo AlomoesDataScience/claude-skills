@@ -120,3 +120,4 @@ combat-models (the maths of force ratios), toaw4-guide (the game and its editor)
 own-theories (claims from the book as theories with tests), counterfactual-testing (symmetric tests), solve-once, mod-docs,
 ww2-eastern-front (Kursk OOB and pass targets), ww2-armour (the tactical numbers TOAW's equipment values are not),
 atg-guide (another scenario construction set).
+truth-tables (outcomes as states and recovery costs, not HP; collapse to composable terms)

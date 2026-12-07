@@ -43,3 +43,4 @@ lessons; keep the file.
 ## Related skills
 battle-tactics (battle plans), learn-to-play (a plan before play), user-todo (what the user must decide), skills-manager
 checklists (build checklists: tick rows with evidence after a task; the plan carries their summary counts).
+priority (what goes first: force multipliers, then playable).

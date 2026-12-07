@@ -318,5 +318,119 @@
   [
    "wargame-design"
   ]
+ ],
+ [
+  "does this skill I just made actually work",
+  [
+   "skill-evaluation"
+  ]
+ ],
+ [
+  "why did the skill not get followed, bug fix the skill",
+  [
+   "skill-debugging"
+  ]
+ ],
+ [
+  "what fixes could we try for this cause",
+  [
+   "solutions-probe"
+  ]
+ ],
+ [
+  "walk through this rule and find logical bugs",
+  [
+   "thought-experiment"
+  ]
+ ],
+ [
+  "what should we work on next to cut build time",
+  [
+   "priority"
+  ]
+ ],
+ [
+  "is this skill blow up worth it for time and quality",
+  [
+   "tradeoff-analysis"
+  ]
+ ],
+ [
+  "write down our merge workflow as a procedure",
+  [
+   "process-documentation"
+  ]
+ ],
+ [
+  "where did our time go last week, we got bogged down",
+  [
+   "process-evaluation"
+  ]
+ ],
+ [
+  "ISO continual improvement and corrective action",
+  [
+   "continuous-improvement"
+  ]
+ ],
+ [
+  "are you following your skills",
+  [
+   "skill-adherence"
+  ]
+ ],
+ [
+  "archive these run outputs so we keep them",
+  [
+   "data-archival"
+  ]
+ ],
+ [
+  "what did we decide about counter battery earlier",
+  [
+   "archive-dive"
+  ]
+ ],
+ [
+  "build the model and push it with counterfactuals",
+  [
+   "model-building"
+  ]
+ ],
+ [
+  "scorecard against history bands",
+  [
+   "performance-evaluation"
+  ]
+ ],
+ [
+  "what systems are missing from the model",
+  [
+   "gap-audit"
+  ]
+ ],
+ [
+  "document the bugs we fixed and what we built",
+  [
+   "work-ledger"
+  ]
+ ],
+ [
+  "truth table of what a hit does to a tank",
+  [
+   "truth-tables"
+  ]
+ ],
+ [
+  "how do I report this to the user without overloading him",
+  [
+   "human-interface"
+  ]
+ ],
+ [
+  "the LLM is decohering from too much context",
+  [
+   "human-interface"
+  ]
  ]
 ]

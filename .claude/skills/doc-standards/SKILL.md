@@ -51,3 +51,4 @@ skills-manager (split, index), write-skill, unload, archive-curator, cleanup, li
 cheap first pass: one item ID with two boxes in a section, a toggle called built and not built, a question label answered here and OPEN
 there, one CamelCase setting or army hHour with two values, "Where it stands" blocks with different HEAD or FAIL counts. Hits are leads:
 read both lines; fix by marking the old line superseded (never delete). Meaning-level contradictions: the doc-checker agent (item 5).
+human-interface (reports and questions to a human), work-ledger (status as checked records).
