@@ -1,6 +1,6 @@
 ---
 name: tell-where
-description: "Tell the human exactly where every written or changed file lives: each reply that wrote files ends with a 'Where it is' block of clickable paths with one-line summaries, and each multi-file effort gets one visible index file. Use whenever files were written."
+description: "Tell the human where every written file lives: replies that wrote files end with a 'Where it is' block of clickable paths with one-line summaries; each multi-file effort gets a visible index. Use whenever files were written."
 keywords: "where did you write it, where is it, file locations, paths, where are the docs, index file, location map, find the docs, clickable paths, deliberately tell me where"
 ---
 
