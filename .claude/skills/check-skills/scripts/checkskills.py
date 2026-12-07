@@ -22,7 +22,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 STOP = set("""the and for you that this with your are was but not have all can just yeah yah know get got
 gonna wanna its it's out about from into what when then them they there here also some more like make
 check sure want need probably thing things stuff one two now next turn go look load all other relevant
+work working
 please okay ok alright also how why should would could did does done let lets i'm im""".split())
+# "work" added 2026-12-06: generic verb; the names work-ledger / work-appraisal won every "what should we work on" query (routetest)
 
 
 ALIAS = {"dominions": "dom6", "dom": "dom6", "fog": "fog2m", "glory": "fog2m", "se4": "se4", "sprites": "sprite"}

@@ -1,7 +1,7 @@
 ---
 name: priority
 description: "Choose what to work on next by time-to-ship and quality: force multipliers first, then the path to a playable visible product, then depth, tuning last; state the call and what waits. Use when picking or ordering jobs."
-keywords: "priority, prioritise, prioritize, what next, force multiplier, cut build time, leverage, time to ship, ship yesterday, legendary quality, freeze tuning, no number fiddling, playable, unplayable, UI sucks, demo, bottleneck, critical path, queue order, minute details, bogged down"
+keywords: "priority, prioritise, prioritize, what next, work on next, what to work on, next work, build time, time to build, cut time, force multiplier, cut build time, leverage, time to ship, ship yesterday, legendary quality, freeze tuning, no number fiddling, playable, unplayable, UI sucks, demo, bottleneck, critical path, queue order, minute details, bogged down"
 ---
 
 # Priority - the call: what cuts time most, what waits

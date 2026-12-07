@@ -72,6 +72,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | save-scum | generic | Learning-only save and reload around tests to repeat them or undo a bad result. |
 | scouting | generic | Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. |
 | screening | generic | Generic screening for any tactics or strategy game: The user's definition, what screens do, placement, when to pull back. |
+| session-record | generic | Keep a short, checkable session record for a human who cannot read everything: asks verbatim, my interpretation of each, changes by path, the few claims worth checking with one command each, doubts, o |
 | site-rules | generic | What each website we pull from allows bots: robots.txt and bot policy per host, dated copies, sitecheck.py for User-Agent collisions and path verdicts. |
 | skill-adherence | generic | Hold myself to the skills on a schedule: the hook requests an audit every 15 real prompts (skilluse.py); each relevant miss gets a why and fix; the user gets the rate. |
 | skill-debugging | generic | Bug-fix a skill not used as designed: classify the miss (not triggered, not loaded, not followed, wrong result, stale, conflict), find the root cause in the skill or system, then probe solutions. |
