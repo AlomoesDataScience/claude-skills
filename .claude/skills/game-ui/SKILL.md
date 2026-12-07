@@ -80,6 +80,8 @@ game's own log (FoG II: `Documents/My Games/FieldOfGloryMedieval/error.log` in i
   waits up to 3 minutes for idle: give scripts a timeout over 180 s.
 - Never touch the user's ongoing games, network play, accounts or uploads (Steam Workshop and the
   like), and never change preferences or settings unless asked.
+- **Close the virtual screen when not in use** (the user 2026-12-07: "when not in use, just close it"): `bgplay.py stop` as soon as the
+  look or measurement is done (copy: memory screens-and-launching).
 - Never capture or click other windows. When finished, give focus back to the user's terminal
   (`wmctrl -l`, `wmctrl -i -a ID`), or as asked.
 - New-game saves: use a test name no save has, and only delete what you made (check contents and

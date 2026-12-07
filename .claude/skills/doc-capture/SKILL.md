@@ -24,6 +24,9 @@ turn.
 3. **Means:** one or two lines of my reading. Unclear -> write `OPEN:` with the question, and ask him.
 4. **Status line:** `built` (file:line) / `partly built` (what is missing) / `documented only` /
    `OPEN`. Check the code before writing "built".
+4a. **Answers go everywhere the question is** (the user 2026-12-07, rule: "answers to be redundant"): grep the question's id (KZ-1,
+   POL-2...) across docs, index and charter; paste the verbatim answer beside each, naming the master copy. A question with no
+   answer from the user says so there too, with what other source answered it.
 5. **Never overwrite.** When it supersedes older text, mark the old text "superseded by <section>, <date>".
    Don't delete or rewrite it. Old vs new docs: neither overwrites the other; the user rules which wins
    (2026-11-17: "We have literally no idea what's stale and what's not." / "Same with the other way around.").

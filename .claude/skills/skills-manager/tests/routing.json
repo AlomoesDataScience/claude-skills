@@ -474,5 +474,17 @@
   [
    "map-rendering"
   ]
+ ],
+ [
+  "it worked, but how effective was it really compared to some better option we never tried",
+  [
+   "unknown-alternative"
+  ]
+ ],
+ [
+  "the user answered the question, make sure the answer is in every related document and they all agree",
+  [
+   "redundant-docs"
+  ]
  ]
 ]

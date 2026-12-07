@@ -23,7 +23,7 @@ building at once took ~3.2 GB of a 7.1 GB machine (the C# compiler at 1.0-1.3 GB
    reread the code, not run again.
 
 ## Per project
-- **4X engine** (engine4x-dev): build `dotnet build Bench -c Release` (never GalaxyStress.slnx / App). Run one group with
+- **4X engine** (engine4x-dev): build `dbuild.sh Bench -c Release` (worker-merge/scripts, the build lock; plain `dotnet build Bench -c Release` as it was) (never GalaxyStress.slnx / App). Run one group with
   `dotnet run -c Release --no-build --project Bench -- <group>`: e.g. `flamechecks`, `mechchecks`, `ai2checks`, `bdchecks`,
   `aircf:cf15`, `groundcf:<id>`, `pilotskill:<id>`, `record-verify:FILE`. `tactical` = the full suite (coordinator only). Guard hashes:
   `tpl tac-guard-off`. Cheaper build settings: build1 job (queued 2026-12-06, plans/worker-chain.md).

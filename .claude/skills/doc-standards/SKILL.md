@@ -17,6 +17,9 @@ small, layered, single-source documents cost less context and go stale less.
 2. **One kind per document (Diataxis)**: tutorial (learning by doing), how-to (steps for one task), reference
    (facts to look up), explanation (why). A SKILL.md is a short how-to; reference goes in `reference/` files.
 3. **One fact in one place**; everywhere else links to it. Before writing, search (`checkskills.py`, grep).
+   **Exception: answers to questions** (the user 2026-12-07: "We need answers to be redundant to increase chance of someone spotting it
+   and reading it."): The user's answer is copied verbatim beside EVERY place its question appears (the doc that asked, the index, the
+   decision record), each copy naming the master copy. Redundant answers are deliberate, not a duplication fault.
 4. **Every fact carries its date and source**: "the user, 2026-11-03", "manual p.45", "game screen".
 5. **Lifecycle label** under the title: `Status: draft | active | open | waiting | done | superseded | archived`.
    Superseded files move to `Archive/` with a pointer line left behind; never silently deleted.

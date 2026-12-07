@@ -61,7 +61,7 @@ Windows: see [DEPENDENCIES-windows.md](DEPENDENCIES-windows.md).
 | Steam | `sudo apt install steam-installer` | game-ui |
 | Lutris + umu-run + Wine/Proton | `sudo apt install lutris` (umu and Proton come with it) | install-windows-games, skills-manager |
 | Firefox | `sudo apt install firefox` | dom6-inspector, dom6-modinspector, skills-manager |
-| .NET SDK 8+ | `sudo apt install dotnet-sdk-8.0` | skills-manager |
+| .NET SDK 8+ | `sudo apt install dotnet-sdk-8.0` | skills-manager, worker-merge |
 | zenity, notify-send | `sudo apt install zenity libnotify-bin` (Sprite Studio launcher, optional) | skills-manager, spritestudio |
 
 ## Per game

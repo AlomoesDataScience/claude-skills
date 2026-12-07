@@ -26,7 +26,8 @@ when a fix is general. Spawning rules (when, briefs, budgets) are in agent-stand
    discovered by attribute/interface and per-feature loc files, so features stop sharing files at all.
 4. **Every brief carries the current all-off env list** (all toggles so far + the worker's new ones) and the current known-fail
    list, so a worker can tell its own failures from the base's.
-5. **Machine gate:** RAM is the limit (4X box: 7 GB). Cap at 3 code workers + 1 doc worker, at most 2 of them building at once (2026-12-06, worker-management); briefs say check `free -g` before a
+5. **Machine gate:** every build goes through `scripts/dbuild.sh` (a machine-wide lock: one build at a time; the user 2026-12-07
+   "The proposal for one build is good."; measured in `.claude/processes/kaizen/2026-12-07-build-speed.md`). RAM is the limit (4X box: 7 GB). Cap at 3 code workers + 1 doc worker, at most 2 of them building at once (2026-12-06, worker-management); briefs say check `free -g` before a
    suite and wait (Monitor until-loop) under 2 GB. Build with `-p:UseSharedCompilation=false` so no worker kills a compiler
    server another is using (LOG 8).
 6. **Merge early and often, smallest first.** New workers start from the newest merged state (mkwt.sh again). A worker already

@@ -70,7 +70,7 @@ On Windows:
 | Steam | Steam | `winget install Valve.Steam` | - | game-ui |
 | Lutris + umu-run + Wine/Proton | GOG Galaxy or Playnite | `winget install GOG.Galaxy` / `winget install Playnite.Playnite` | Windows games run natively; install-windows-games is Linux-only | install-windows-games, skills-manager |
 | Firefox | Firefox | `winget install Mozilla.Firefox` | dom6-inspector / dom6-modinspector headless runs | dom6-inspector, dom6-modinspector, skills-manager |
-| .NET SDK 8+ | .NET SDK 8 | `winget install Microsoft.DotNet.SDK.8` | C# projects | skills-manager |
+| .NET SDK 8+ | .NET SDK 8 | `winget install Microsoft.DotNet.SDK.8` | C# projects | skills-manager, worker-merge |
 | zenity, notify-send | not needed | - | the Windows build of Sprite Studio has its own launcher | skills-manager, spritestudio |
 
 ## Per game

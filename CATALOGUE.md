@@ -71,6 +71,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | process-documentation | generic | Document how we work as process cards: trigger, inputs, steps, outputs, owner, records, checks and measures, with dated changes, in .claude/processes/. |
 | process-evaluation | generic | Evaluate how a process turns time into shipped quality: work by priority tier, visible-product rate, lead time, rework, waiting, the bottleneck, from transcripts, git and ledger. |
 | pure-math-model | generic | Explain a simulation as pure math: total = sum of causes, each a product of terms (arrivals, hit chance, kill chance), no numbers; check the sim term by term. |
+| redundant-docs | generic | Keep answers, decisions and corrections redundant and correct across every related document: copy beside each question, name the master, link the why, check copies agree with redundancy.py. |
 | rules-skills | generic | Turn a game's rules into a family of mechanics skills and guides (the method behind the Dominions 6 set). |
 | save-scum | generic | Learning-only save and reload around tests to repeat them or undo a bad result. |
 | scouting | generic | Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. |
@@ -94,6 +95,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | tradeoff-analysis | generic | Judge whether a change is worth it: what it saves against what it costs (context per turn, upkeep, routing noise, conflicts, attention), both measured; keep, shrink or drop. |
 | truth-tables | generic | Design what an event does as a truth table: inputs to states and recovery costs plus a friction cascade of non-lethal breaks, then collapse it into composable per-part terms. |
 | unit-combat-math | generic | Unit-versus-unit combat math for any game: hit chance, damage after armour, rounds to kill, both ways. |
+| unknown-alternative | generic | Judge how effective something that worked really was: against doing nothing, the known options, and an unknown better option never tried; mystery.py estimates the unseen option's likely edge and wheth |
 | unload | generic | Unload context: write a hand-off file, then clear or compact; find old context again with recall. |
 | video-watch | generic | Read and watch local video files with video.py: info, transcript, frames at chosen times. |
 | vocabulary | generic | Our vocabulary of niche and borrowed terms (lean, quality, AI behaviour, coinages) in terms.md: one line each with plain meaning, source and our use. |
