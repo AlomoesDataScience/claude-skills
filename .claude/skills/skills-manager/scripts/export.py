@@ -14,8 +14,9 @@ files) to a git repository folder for sharing.
 Filters: text and code only (.md .py .sh .js .json .txt .toml .cfg .ini .lua .cs), no file over
 300 KB, no data/test/screenshot folders, held-back skills and files skipped. The workspace path is
 written as <workspace> and the home folder as ~. Personal info: anything between
-in a skill is never copied; "the user" becomes "the user";
-the export fails if a name, email or account detail is still in the copy.
+in a skill is never copied. Since 2026-12-07 the owner is named (signed as author,
+ANONYMISE = False); the export fails if an email address or the account name (paths) is still in the copy.
+As it was: "the user" became "the user" and any name failed the export.
 """
 import os, sys, json, shutil, re
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +57,17 @@ TOOL_EXT = EXT | {".html", ".css", ".png", ".desktop", ".mjs"}
 
 PERSONAL = re.compile(r"(?s)[ \t]*[ \t]*\n?")
 _N = "Ry" + "an"   # built in pieces so this file passes its own check
-NAME_BAD = re.compile(r"\b" + _N + r"\b|Hof" + "mann|" + _N.lower() + "hof|alo" + "moes|@gm" + "ail", re.I)
+# 2026-12-07, the owner: "you can also drop the reqs to keep me anonymous as much, and sign me as author." The name stays in the
+# copy now; what is still blocked: the account/user name in paths (other users' machines differ) and any email address.
+ANONYMISE = False   # as it was for a few minutes on 2026-12-07; then the owner, same day: "my contact info should be kept out of the
+# skills information, and my name should be left out as a reference to user. You can write a doc explaining the context of all
+# these decisions as from me developing them". So: the name -> "the user" in skills again (they address whoever runs them); the
+# owner is credited only in AUTHOR_FILES (hand-written, kept); contact info is blocked everywhere.
+ANONYMISE = True
+AUTHOR_FILES = {"README.md", "ORIGINS.md"}   # may name the author; still checked for email and account paths
+CONTACT_BAD = re.compile(r"alo" + "moes|@gm" + r"ail|[\w.+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|proton|protonmail|icloud|me)\.[a-z]{2,}", re.I)
+# NAME_BAD = re.compile(r"\b" + _N + r"\b|Hof" + "mann|" + _N.lower() + "hof|alo" + "moes|@gm" + "ail", re.I)   # as it was (anonymised export)
+NAME_BAD = re.compile(r"alo" + "moes|@gm" + r"ail|[\w.+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|proton|protonmail|icloud|me)\.[a-z]{2,}", re.I) if not ANONYMISE else re.compile(r"\b" + _N + r"\b|Hof" + "mann|" + _N.lower() + "hof|alo" + "moes|@gm" + "ail", re.I)
 
 
 try:
@@ -71,7 +82,7 @@ def text_out(s):
     s = s.replace(ROOT, "<workspace>").replace(os.path.expanduser("~"), "~")
     # The owner's name comes from .claude/private/export-name.txt (never exported), so this script holds no name
     # (2026-11-25, the user: "rename it all"; the old literal version is in .claude/private/).
-    if not NAME:
+    if not NAME or not ANONYMISE:   # as it was: "if not NAME:" (anonymised export, before 2026-12-07)
         return s
     N, n, U = NAME, NAME.lower(), NAME.upper()
     s = re.sub(rf"(^|(?<=[.!?:]\s)|(?<=^- )|(?<=\| )|(?<=\*\*)){N}'s\b", "The user's", s, flags=re.M)
@@ -102,7 +113,8 @@ def main(a):
     cfg = json.load(open(cfgp))
     hold, holdf = cfg.get("hold_back_skills", {}), cfg.get("hold_back_files", {})
     sk = S.all_skills()
-    KEEP = {".git", "README.md", "export.json", ".gitignore"}
+    # KEEP = {".git", "README.md", "export.json", ".gitignore"}   # as it was (before ORIGINS.md, 2026-12-07)
+    KEEP = {".git", "export.json", ".gitignore"} | AUTHOR_FILES
     if not dry:                      # the copy is regenerated whole; hand-written files and git stay
         for x in os.listdir(dest):
             if x not in KEEP:
@@ -125,7 +137,7 @@ def main(a):
                     left.append(f"{key} ({os.path.getsize(p) // 1024} KB)"); continue
                 copied += 1
                 if not dry:
-                    t = os.path.join(dest, skill_home(s), name, rel.replace(f"{NAME.lower()}words", "userwords") if NAME else rel)
+                    t = os.path.join(dest, skill_home(s), name, rel.replace(f"{NAME.lower()}words", "userwords") if NAME and ANONYMISE else rel)   # as it was: "if NAME else rel"
                     os.makedirs(os.path.dirname(t), exist_ok=True)
                     try:
                         open(t, "w", encoding="utf-8").write(text_out(open(p, encoding="utf-8").read()))
@@ -191,8 +203,9 @@ def main(a):
                     txt = open(pth, encoding="utf-8").read()
                 except UnicodeDecodeError:
                     continue
+                chk = CONTACT_BAD if f in AUTHOR_FILES and dp == dest else NAME_BAD   # author files may name the author
                 for i, line in enumerate(txt.splitlines(), 1):
-                    if NAME_BAD.search(line):
+                    if chk.search(line):
                         bad.append(f"{os.path.relpath(pth, dest)}:{i}: {line.strip()[:100]}")
         if bad:
             print("PERSONAL DETAILS LEFT - do not commit:\n  " + "\n  ".join(bad[:30]))

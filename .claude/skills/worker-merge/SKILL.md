@@ -30,7 +30,11 @@ when a fix is general. Spawning rules (when, briefs, budgets) are in agent-stand
    "The proposal for one build is good."; measured in `.claude/processes/kaizen/2026-12-07-build-speed.md`). RAM is the limit (4X box: 7 GB). Cap at 3 code workers + 1 doc worker, at most 2 of them building at once (2026-12-06, worker-management); briefs say check `free -g` before a
    suite and wait (Monitor until-loop) under 2 GB. Build with `-p:UseSharedCompilation=false` so no worker kills a compiler
    server another is using (LOG 8).
-6. **Merge early and often, smallest first.** New workers start from the newest merged state (mkwt.sh again). A worker already
+6. **Batch merges when the check is expensive** (the user 2026-12-07: "We're also gonna slow merge tests possibly because we want to merge
+   once and not 10 times if it's expensive."): `mergeflow merge` each finished worker as it lands (cheap), but run `mergeflow check`
+   (build + guard hashes, ~1 min; `--suite` ~15 min) once per batch, after the last worker of the batch is in. A merge conflict or a
+   worker another depends on still gets checked at once. Copy: kaizen/2026-12-07-build-speed.md.
+   As it was: 6. **Merge early and often, smallest first.** New workers start from the newest merged state (mkwt.sh again). A worker already
    running is not rebased; its diff merges three-way later.
 
 ## 2. Merging a report

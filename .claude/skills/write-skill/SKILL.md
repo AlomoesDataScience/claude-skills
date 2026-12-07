@@ -73,6 +73,10 @@ with one vendor's tool is a stub.
   zero arguments (2026-11-03: panorama.py run "to see its help" held FoG keys in the user's Dominions game;
   harmless that time). To read a script's usage, read its docstring (`ast.get_docstring`), don't run it.
 - Refer to them from SKILL.md by relative path (scripts/NAME.py).
+- **Portable paths** (the user 2026-12-07: "it's a problem for people who have their own username and the skill is pointing to my username,
+  so we should pull it"): no `/home/<user>`, no `-home-<user>-...` memory folder, no `~/Desktop/AI Development` in exported skills.
+  Derive from the script's own place (`os.path.dirname(os.path.abspath(__file__))`, walk up to the `.claude` folder) or `$HOME`.
+  Copy: skills-manager export gate; master: skill skill-portability.
 
 ## 6. Finish
 ```

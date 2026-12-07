@@ -1,5 +1,8 @@
 # Claude Skills for learning, playing and designing games
 
+By **Ryan Hofmann**, built with Claude Code. How and why these skills were made: [ORIGINS.md](ORIGINS.md).
+(Inside the skills, "the user" means whoever runs them.)
+
 Skills for [Claude Code](https://claude.com/claude-code) built while Claude learned a library of strategy games
 (4X, operational and board wargames, Dominions 6, roguelikes, tabletop RPGs), plus the tools they use and a
 system that keeps Claude's context (and usage) small. Only skills and tools are here: no game files, manuals,

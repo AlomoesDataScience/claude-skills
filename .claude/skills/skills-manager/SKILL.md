@@ -116,6 +116,11 @@ skills-manager at the root; the 20 dom6-* skills in `Games/Fantasy Strategy/Domi
 `<prefix>-guide` per game (coe5, se4, efs, vgap, atg, hos, witp, toaw4, giren, pog, toc, ww1dx, starfire, sfgc, sfb, fe, thirdreich, eih, vbam, hellfire, coc, mnm, paranoia, faserip, fftow);
 greyhawk-lore in `Games/Tabletop RPGs/Dungeons & Dragons/`.
 
+**Export gate (NC-11, 2026-12-07):** run export.py in its own call and read the output; if it prints PERSONAL DETAILS LEFT, fix the source
+and re-export before any commit. Never chain export, commit and push in one command.
+Portable paths too (the user 2026-12-07, master: write-skill section 5): before a push, `git grep -nE "/home/[a-z]+|-home-|Desktop/AI Development"`
+in the export repo must find nothing new; known old hits are job J-PORT1. Master rules: skill skill-portability.
+
 ## Related skills
 skill-sync (inside skills: updates from generic and other games' skills, load/unload single files).
 

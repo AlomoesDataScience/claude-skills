@@ -81,6 +81,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | skill-adherence | generic | Hold myself to the skills on a schedule: the hook requests an audit every 15 real prompts (skilluse.py); each relevant miss gets a why and fix; the user gets the rate. |
 | skill-debugging | generic | Bug-fix a skill not used as designed: classify the miss (not triggered, not loaded, not followed, wrong result, stale, conflict), find the root cause in the skill or system, then probe solutions. |
 | skill-evaluation | generic | Evaluate whether a skill does what it was made for: triggers right, gets loaded, gets followed, produces the intended result; measured from transcripts (skilluse.py) and scenario tests. |
+| skill-portability | generic | Rules for sharing skills: portable paths, the owner written as 'the user', contact info never exported, author credit only in README and ORIGINS, export gate before any push. |
 | skill-sync | generic | Keep skills current with the skills they learn from, and move files in and out of skills (sync.py). |
 | skills-manager | generic | Manage Claude's skills: route a task to skills, list, check budgets, make, import, disable, and generate the routing INDEX.md (skills.py). |
 | solutions-probe | generic | Probe solutions before fixing: for a problem with a known cause, list three or more fixes with mechanism, cost, risk, cheap test and Fails-when; rank by expected value; test the decisive one first. |
