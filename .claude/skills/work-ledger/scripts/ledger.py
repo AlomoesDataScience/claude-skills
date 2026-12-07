@@ -6,6 +6,7 @@ Usage (LEDGER = path to a .jsonl file, one record per line; ROOT = the code root
   ledger.py verify LEDGER ROOT [--toggles FILE]           # checks every evidence pointer and toggle claim against the code
   ledger.py render LEDGER OUT.md                          # writes the readable view, grouped by state then kind
   ledger.py calib LEDGER                                  # prediction calibration: hit / miss / direction
+  ledger.py board LEDGER [--limits doing=4,review=3]     # kanban view of kind=job records by column (backlog, ready, doing, review, done), WIP limits flagged
 Values: key=value strings; key:=JSON for lists, numbers, objects (evidence:='["Sim/Fire.cs:1028:PenFromDirect"]').
 Evidence pointer = "path:line:needle": verify passes when the needle is found within +-15 lines of line (code moves a little);
 it reports MOVED (found elsewhere in the file, with the new line), STALE (not in the file) or MISSING FILE.
@@ -98,6 +99,18 @@ def calib(p):
     print(f"{len(pr)} predictions: " + ", ".join(f"{k} {v}" for k, v in c.items()))
     if d: print("misses by direction: " + ", ".join(f"{k or 'unstated'} {v}" for k, v in d.items()))
 
+def board(p, limits):
+    """Kanban (2026-12-06 kaizen blitz): jobs are records with kind=job and column=backlog|ready|doing|review|done, owner=..."""
+    cols = ["backlog", "ready", "doing", "review", "done"]
+    jobs = [r for r in load(p) if r["kind"] == "job"]
+    for c in cols:
+        g = [r for r in jobs if r.get("column", "backlog") == c]
+        lim = limits.get(c)
+        flag = f"  OVER WIP LIMIT {lim}" if lim is not None and len(g) > lim else (f"  (limit {lim})" if lim is not None else "")
+        print(f"{c.upper()} {len(g)}{flag}")
+        for r in g: print(f"  {r['id']:10s} {r.get('owner','?'):8s} {r['title']}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) < 2: print(__doc__); sys.exit(0)
@@ -109,4 +122,7 @@ if __name__ == "__main__":
         sys.exit(1 if verify(a[1], a[2], tg) else 0)
     elif cmd == "render": render(a[1], a[2])
     elif cmd == "calib": calib(a[1])
+    elif cmd == "board":
+        lim = dict(x.split("=") for x in a[a.index("--limits") + 1].split(",")) if "--limits" in a else {"doing": "4", "review": "3"}
+        board(a[1], {k: int(v) for k, v in lim.items()})
     else: print(__doc__)

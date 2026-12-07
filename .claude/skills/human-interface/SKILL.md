@@ -28,7 +28,10 @@ understandable." Background: memory the user-is-human (one track at a time; meta
    screen for the main message; the rest goes in a file, linked (progressive disclosure, doc-standards).
 3. **Plain language** (plain-language guidelines; ISO 24495-1): short sentences, common words, active voice, terms defined once,
    numbers with units and what they mean.
-4. **Decisions are separate and labelled:** one decision per question, options with a recommended default, the cost of each, and
+4. **Question budget** (the user 2026-12-06: "you also send me to do a lot of question answering that is really hard for me and creates a
+   lot of undue fatigue"): at most 3 questions per stop, each answerable in one word, each with my default and what I do if no
+   answer comes. Anything I can decide myself, I decide and log.
+4a. **Decisions are separate and labelled:** one decision per question, options with a recommended default, the cost of each, and
    what I do if no answer comes (the user-review-flow: labelled blocks, critical ones in their own file).
 5. **Show evidence, not volume:** a path and line, a number and its source; never a wall of logs.
 6. **Say what changed for them:** what they must do, if anything, and the next command.
