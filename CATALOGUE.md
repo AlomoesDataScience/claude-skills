@@ -87,6 +87,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | soviet-doctrine | generic | The Soviet school of operations and tactics for games (FM 100-2-1 and a CIA report): echelons, deep battle, norms. |
 | stream-panel | generic | A side window for recordings and streams: tracker on top (game, status, goals) and Claude's live log below. |
 | summarize-logic | generic | Write down what a text actually says, line by line and in order (code, a paper, a rules document), before judging or changing it. |
+| tell-where | generic | Tell the human exactly where every written or changed file lives: each reply that wrote files ends with a 'Where it is' block of clickable paths with one-line summaries, and each multi-file effort get |
 | templates | generic | Saved text templates as one short command (tpl): run a long shell command, print a text block, or insert lines at anchors in several files, {{var}} filled per call, every expansion logged. |
 | thought-experiment | generic | Find logical bugs before running anything: walk a skill, rule or design through concrete scenarios (normal, edge, conflict, adversarial, ignored, scale), trace each step, record contradictions and gap |
 | tradeoff-analysis | generic | Judge whether a change is worth it: what it saves against what it costs (context per turn, upkeep, routing noise, conflicts, attention), both measured; keep, shrink or drop. |
