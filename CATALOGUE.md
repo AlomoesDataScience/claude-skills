@@ -53,6 +53,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | manual-first | generic | The reflex when anything new shows in a game: look it up in the manual first (lookup.py), then write it into the guide with the page. |
 | map-camera | generic | Drive a game's map camera to see everything: find the camera controls, clear overlays, centre, zoom, pan. |
 | map-measure | generic | Get a game map's size and dimensions early so every square can be found in photos. |
+| map-rendering | generic | Draw maps in our own games and tools: data kept in real coordinates, a separate display projection (Equal Earth default), layers built once in the drawing plane, political layers, lag checks. |
 | map-usage | generic | Generic method for using any game's map to make decisions: layout, grid, coordinates, zones, sides, fog, terrain. |
 | micro-tests | generic | Test code with micro tests, not whole builds or full suites: test runner only, the named checks a change touches, few seeds, guard hashes; the full suite once at merge. |
 | military-doctrine | generic | Real tactics from US Army FM 3-90 for games: operations, forms of maneuver, tactical tasks, security, recon, control measures. |

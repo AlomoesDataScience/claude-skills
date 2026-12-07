@@ -462,5 +462,17 @@
   [
    "tell-where"
   ]
+ ],
+ [
+  "the map is shaped weird after the curvature change, the rendering should stay equal earth",
+  [
+   "map-rendering"
+  ]
+ ],
+ [
+  "add a political map layer to our engine's viewer showing axis allied neutral",
+  [
+   "map-rendering"
+  ]
  ]
 ]

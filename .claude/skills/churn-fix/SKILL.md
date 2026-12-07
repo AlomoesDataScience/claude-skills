@@ -124,3 +124,4 @@ Install line, when the user agrees: `dotnet tool install --global dotnet-trace` 
 solve-once (hypotheses, one per run), summarize-logic (read the hot part), logic-check, engine4x-dev (Bench,
 memcheck, build rules), context-hygiene (cap probe output), game-setup (lag in other people's games: settings,
 GPU, not code).
+map-rendering (drawing maps in OUR engines: data geographic, display projection separate, layers in the drawing plane)

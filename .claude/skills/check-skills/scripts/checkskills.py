@@ -73,9 +73,25 @@ def skills():
     return out
 
 
-def rank(task, cwd=None, n=8):
+def active_paths(transcript_path, tail_bytes=400_000):
+    """GAP-1 (2026-12-07): the workspace folders touched lately (paths in the transcript's last ~400 KB), so a project's
+    folder skills count as "in folder" even when the session started at the workspace root."""
+    out = set()
+    try:
+        with open(transcript_path, "rb") as f:
+            f.seek(0, 2); f.seek(max(0, f.tell() - tail_bytes)); t = f.read().decode("utf-8", "replace")
+        for m in re.finditer(re.escape(ROOT) + r"/([^\\\"'\n]{3,200})", t):
+            out.add(os.path.join(ROOT, m.group(1)))
+    except OSError:
+        pass
+    return out
+
+
+# def rank(task, cwd=None, n=8):   ... as it was (GAP-1, 2026-12-07)
+def rank(task, cwd=None, n=8, active=None):
     tw = set(words(task))
     cwd = os.path.abspath(cwd or os.getcwd())
+    active = active or set()
     res = []
     sk = skills()
     df = {}                                         # how many skills use each word: rare words count double
@@ -87,8 +103,13 @@ def rank(task, cwd=None, n=8):
         nw, pw, dw = set(words(name.replace("-", " "))), set(words(rel)), set(words(desc))
         nh = hits_prefix(tw, nw)
         s = 4 * len(nh) + 2 * len(tw & pw) + sum(2 if df.get(w, 0) <= 3 else 1 for w in tw & dw)
-        if rel != "." and (cwd == home or cwd.startswith(home + os.sep)):
+        # if rel != "." and (cwd == home or cwd.startswith(home + os.sep)):   ... as it was (GAP-1, 2026-12-07)
+        inside = cwd == home or cwd.startswith(home + os.sep) or any(a.startswith(home + os.sep) for a in active)
+        if rel != "." and inside:
             s += 3                                  # we are working in this skill's game/genre folder
+        # GAP-1 (the user 2026-12-07, the Dominions hints on 4X work): another folder's skill only when the task names that folder
+        if rel != "." and not inside and not (tw & pw):
+            continue
         if s >= 3:
             res.append((s, name, rel, sorted(nh | (tw & (pw | dw)))[:5]))
     res.sort(key=lambda r: -r[0])
@@ -145,7 +166,8 @@ def hook():
     # 2026-12-06 (skilluse.py audit: honour rate 9 %, much of it noise): background-task notifications are not tasks;
     # matching their boilerplate hinted dom6/obs-record/waiting-checklist hundreds of times. No hints for them.
     notif = "<task-notification>" in prompt or "[SYSTEM NOTIFICATION" in prompt or prompt.lstrip().startswith("Another Claude session sent a message")
-    hits = rank(prompt, cwd, n=5) if prompt and not notif else []
+    # hits = rank(prompt, cwd, n=5) if prompt and not notif else []   ... as it was (GAP-1, 2026-12-07)
+    hits = rank(prompt, cwd, n=5, active=active_paths(data.get("transcript_path") or "")) if prompt and not notif else []
     if hits:
         rule += " Likely matches: " + ", ".join(f"{h[1]}" + (f" [{h[2]}]" if h[2] != "." else "") for h in hits) + "."
         # 2026-11-16: folder skills are often not in the Skill tool's list ("Unknown skill", tried 6 times);

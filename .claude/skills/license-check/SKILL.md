@@ -66,6 +66,9 @@ This is a working guide, not legal advice. Anything with money or doubt goes to 
 ## Fails when
 - A transitive dependency (a native library inside a single-file build) is missed. Scan the output, not only
   the project file.
+- A single-file publish (PublishSingleFile) bundles the natives inside the binary, so `scan` on the output says "none" (2026-12-07,
+  v0.5.1: ANGLE and MicroCom.Runtime had shipped since v0.5.0 with no row). For those builds list every package from
+  `App/obj/project.assets.json` and the native files in the plain build folder, and check each against the register.
 - A file's own header says something different from the repo's root LICENSE. The API only reads the root;
   scan the cloned tree.
 - A licence changes between versions (engine-sim went closed after v0.1.11a). Pin the version or commit we use.

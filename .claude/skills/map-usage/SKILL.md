@@ -79,3 +79,4 @@ Point to the guide for the rules (terrain effects), not a copy of them. FoG II's
 
 ## Related skills
 map-camera, photo-map, map-measure (size and squares, early), draw-map (optional drawing), draw-moves (movement proposals), battle-tactics, planning, manual-first, learn-to-play, generalize-learning; per-game example fog2m-map
+map-rendering (drawing maps in OUR engines: data geographic, display projection separate, layers in the drawing plane)
