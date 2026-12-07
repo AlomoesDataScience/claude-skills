@@ -21,6 +21,16 @@ The user is trained in lean: ask him when a lean question comes up.
    (problem, cause by five whys, countermeasure, check).
 6. **Standardize** what worked (the skill or process card is the new standard work), and re-check at the weekly review.
 
+## Scales of improvement: kaizen, kaizen event, kaizen blitz, kaikaku
+The user 2026-12-07: "Main thing in your lean documents, kaizen blitz is not there, but kaizen and kaizen event is."
+- **Kaizen:** small improvements by everyone, all the time. Ours: the weekly performance review and every NC fixed at its cause.
+- **Kaizen event:** a planned, scoped improvement on one process, by a set team over days to a week; findings feed later work.
+- **Kaizen blitz:** a kaizen event run at full speed: a fixed short window (often 3-5 days), people dedicated to it, and the changes
+  made during the event, not just proposed. Ours: Kaizen blitz 1 (2026-12-06/07) on the work cell (charter in
+  .claude/processes/kaizen/). Not weekly (the user: "we don't need to do a kaizen blitz every week").
+- **Kaikaku:** radical redesign instead of steps. Blitz 1 is both (the user: "it is both kaizen blitz and kaikaku").
+- A blitz can pause for a production emergency and resume (2026-12-07: the Kursk map bug: fix, commit, release, back to the blitz).
+
 ## Fails when
 - Waste is cut where it's protective (a check that looks slow but catches defects): judge by the defect it prevents.
 - Factory terms are applied literally: AI work has no physical stock; inventory = unfinished work and unread output.
