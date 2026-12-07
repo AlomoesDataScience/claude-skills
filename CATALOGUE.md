@@ -24,6 +24,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | context-hygiene | generic | Working rules that keep context small: OCR over screenshots, crops, batched calls, capped outputs, sections not whole files. |
 | continuous-improvement | generic | Continual improvement the ISO 9001 way: plan-do-check-act, nonconformities with corrective action and verification, scheduled reviews, and re-checking old fixes when conditions change. |
 | counterfactual-testing | generic | Prove a simulation is built right with what-if checks: change one cause, name the direction before running, symmetry first, a list per system phrased by mechanism. |
+| critique | generic | Critique properly and know when: say plainly when something is a mistake, with evidence, cost and a better option; time it by cost of delay against cost of interrupting. |
 | data-archival | generic | Archive data so it stays findable and trusted: what to keep, where, a MANIFEST.jsonl with provenance, date, sha256 and why kept, never editing or deleting, indexed for archive-dive. |
 | delegate | generic | Acting as the user's delegate when he hands over control: mission command, self-review checklist, certainty test, decision log, hand-back. |
 | dice-math | generic | Exact dice odds for any game with dice.py: sums, keep-highest, exploding and open-ended dice, re-rolls, opposed rolls, chance to hit a target. |
@@ -42,6 +43,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | human-interface | generic | Hand work to a human without overloading either side: answer first, chunks of four, one decision per question with a default, plain words, and guards against LLM fatigue (context overload). |
 | idle-view | generic | Where to leave a game's camera and mouse while Claude is idle so the screen looks natural for viewers and recordings. |
 | install-windows-games | generic | Install Windows games (GOG offline installers, setup.exe) and GOG Linux .sh installers into Lutris, one Wine prefix each (wininstall.py). |
+| lean | generic | Lean thinking for AI work: the eight wastes in AI terms, mura and muri, and the tools (kaizen, five whys, poka-yoke, andon, kanban, value stream). |
 | learn-from-tutorials | generic | Learn any game through its built-in tutorials, lessons and hint modes: play every lesson, read each prompt as a rule, write it down. |
 | learn-to-mod | generic | How Claude learns to mod a game: how mods load, where data lives, the manual's modding chapter, a test mod. |
 | learn-to-play | generic | How Claude learns to play a new video game: manual and in-game help first, map the screen, safe exploration, one test at a time, lessons written down. |

@@ -39,6 +39,12 @@ route tests, skilluse, the merge guards. A check that used to pass and now fails
 Inputs: skill adherence rate, open nonconformities, process evaluation, scorecard moves, prediction calibration, the user's
 complaints verbatim. Outputs: actions with owners in the ledger, card and skill changes, one paragraph to the user.
 
+## Weekly performance review and kaizen event (the user 2026-12-06)
+"every week I'm going to have a performance review, and we're going to do a process improvement push. Continuous improvement means
+this is not the only time we process improve. Consider this a Kaizen event." Each week: the review (inputs above), then one scoped
+improvement push on the process the review ranks worst (lean skill: observe, eight wastes, constraint, countermeasures, standardize).
+Scope it to one process with a goal and an end, like a kaizen event (a focused week on one issue), so the push doesn't sprawl.
+
 ## Fails when
 - Reviews produce documents and no changed behaviour: count actions verified, not reviews held.
 - Every small miss triggers a heavy process: contain trivial ones in a line; the full loop is for repeat or costly misses.
