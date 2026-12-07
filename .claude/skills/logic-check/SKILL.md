@@ -71,4 +71,4 @@ errors that cancel and wrong with none (the design itself may give that result).
 
 summarize-logic (step 1), solve-once (step 3 and the reason for the order), dice-math and unit-combat-math
 (hand-worked odds for game formulas), doc-standards (report layout), engine4x-dev (the 4X engine's build and
-checks).
+checks)., sanity-check (the 1-minute pass)

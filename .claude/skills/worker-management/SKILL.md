@@ -17,9 +17,21 @@ worker-merge/LOG.md.
 
 ## 2. The machine limit
 - RAM decides, not CPU. Check `free -m` and the top processes (`ps --sort=-rss`) before starting a code worker.
-- Each concurrent build costs ~1.0-1.3 GB (compiler) plus build nodes. 7 GB box: at most 2 building workers at once, plus
+- Each concurrent build costs ~1.0-1.3 GB (compiler) plus build nodes. 7 GB box: builds run ONE at a time (dbuild.sh lock, 2026-12-07; as it was: "at most 2 building workers at once"), plus
   read-only workers (they cost no build). Start the next code worker when one finishes, not before.
 - Workers test with micro tests (micro-tests skill); the full suite is mine, once, at merge.
+- **Light reviewers ride on top** (the user 2026-12-07: "get up 2 light weight documentation review workers. I suspect we can afford that
+  in combination with our other workers running." / "can you write that as a rule/skill?"): up to 3 heavy workers (code, builds,
+  runs) PLUS up to 2 light ones: read-only, no builds, no runs (doc-checker agent, sonnet, ~60k tokens / 25 min budget, one scope
+  each, report only). Builds are what cost RAM (all through dbuild.sh, one at a time), so readers add almost nothing; check `free -m`
+  > 1.5 GB available first. PROVISIONAL until the 2026-12-07 batch is scored (.claude/processes/evaluations/2026-12-07-workers.md, P6).
+  Copy: memory parallel-agents.
+- **Default shape: code workers come WITH doc reviewers** (the user 2026-12-07: "the new standard should be documentation reviewers as a default with our 3 code workers. Both are extremely important, and obviously document that 3/2 is just untested limits on our hardware concerns, and should be seen as a per computer thing, obviously we should check how many documentation workers we can run max alongside the 3 code workers.")
+  Every batch of code workers gets light doc reviewers by default (scopes: the docs and skills that batch will touch, and the docs
+  changed since the last review). The numbers are THIS PC's (7 GB RAM, 12 cores), not a universal rule: 3 heavy + 2 light is the
+  first shape that worked (2026-12-07 batch: min 1.4 GB available, no new swap). On another machine, re-measure. The maximum number
+  of light reviewers beside 3 heavy is still untested: job J-DOCMAX1 (ramp 2 -> 3 -> 4 -> 5; stop when available RAM < 1 GB, swap
+  grows, the usage limit bites, or the findings outrun my fixing).
 
 ## 3. Starting
 - I make the worktree (worker-merge, mkwt.sh); one writer per worktree and per file.
@@ -45,6 +57,10 @@ worker-merge/LOG.md.
 - Verify 2-4 of the report's claims in the code before relaying (agent-standards "After").
 - Merge (worker-merge), the one full suite, a log line, then tell the user: findings in plain words, what is pending his go.
 - Clean up: the worker's /tmp scratch (check no code inside), its worktree after merge (patch saved first).
+- **No leftover loops** (the user 2026-12-07: "there's an issue with workers leaving shells running that are just looping"): at every batch
+  close-out run `scripts/leftovers.sh` (looping shells, sleeps, timeouts, compiler servers, build nodes, viewers older than 60 s);
+  stop each one that is ours, by PID. Empty output = clean. My own samplers count too (2026-12-07: my RAM logger outlived the batch).
+  Briefs require the same check before the final report (agent-brief-footer).
 
 ## 7. Model trials (A/B and roam)
 - Same brief and same area for both arms; swap order on the next sample. Score: findings, unique findings, wrong findings
@@ -59,4 +75,4 @@ worker-merge/LOG.md.
 agent-standards (spawn rules, briefs), worker-merge (worktrees, merging, LOG.md), micro-tests (how workers test), checklists
 (tick rows after a merge), solve-once, context-hygiene.
 worker-model-choice (which model and effort per job; model trials)
-priority (queue order), process-evaluation.
+priority (queue order), process-evaluation., leftovers.sh in scripts/ (close-out)

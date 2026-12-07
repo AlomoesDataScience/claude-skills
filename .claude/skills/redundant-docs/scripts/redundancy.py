@@ -40,7 +40,8 @@ def main(a):
             except OSError: continue
             for i, l in enumerate(L):
                 if not rx.search(l): continue
-                near = "\n".join(L[i:i + win]); q = re.findall(r'"([^"]{12,})"', near)
+                # as it was: near = "\n".join(L[i:i + win]) (missed an answer block that starts just above the id; docrev1 #6, 2026-12-07)
+                near = "\n".join(L[max(0, i - 3):i + win]); q = re.findall(r'"([^"]{12,})"', near)
                 ans = bool(q) or bool(re.search(r"answer|the user", near, re.I))
                 hits.append((p, i + 1, ans, q[0] if q else ""))
                 if q: groups.setdefault(norm(q[0]), []).append(f"{os.path.relpath(p, root)}:{i + 1}")

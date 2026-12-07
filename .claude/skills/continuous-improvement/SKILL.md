@@ -51,4 +51,4 @@ Scope it to one process with a goal and an end, like a kaizen event (a focused w
 
 ## Related skills
 skill-adherence, skill-evaluation, skill-debugging, solutions-probe, process-evaluation, process-documentation, work-ledger,
-tradeoff-analysis, performance-evaluation.
+tradeoff-analysis, performance-evaluation., standard-failures (when a standard breaks)

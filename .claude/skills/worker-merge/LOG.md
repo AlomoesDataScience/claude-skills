@@ -103,3 +103,9 @@ Status: active (2026-12-04). One entry per problem: what happened, the fix, wher
 - What: I briefed a UI audit as "ui1"; ui1 was yesterday's UI rebuild job. The worker found agent-notes/ui1.md, stopped as briefed,
   wrote nothing. The poka-yoke worked; the cause was mine (no slug check before spawning).
 - Fix: before any spawn, `ls .claude/agent-notes/SLUG.md` must fail (slug unused). Restarted as uiaudit1.
+
+## 2026-12-07: my brief's hand-written flock leaked the build lock (NC-12)
+app1's brief told it to publish with `flock LOCK sh -c 'exec 9>&-; dotnet publish ...'`. flock holds the lock on its own fd (3), not 9, so the compiler server the publish started inherited it and held the lock until it idled out; aot1's build waited 461 s (aot1 traced it: VBCSCompiler pid with fd 3 on the lock, parent 1). Fix: dbuild.sh takes DBUILD_VERB=publish|test; the footer template says never write flock. Same class as NC-10 (a lock handle leaking to a long-lived child): the check is `ls -l /proc/<server pid>/fd | grep lock` when a build waits with an empty .who file.
+
+## 2026-12-07: looping shells left behind (the user)
+The user: "there's an issue with workers leaving shells running that are just looping." At the check, the only loop alive was MY RAM logger (bounded by timeout 3600 but still running after the batch). Fix: worker-management/scripts/leftovers.sh at every close-out and in the brief footer ("leftovers: clean" in each report). Class: repeat-bugs P4.

@@ -34,4 +34,4 @@ A new skill is "proposed" until it has passed all four once.
 
 ## Related skills
 skill-debugging, solutions-probe, thought-experiment, skill-adherence, write-skill, skills-manager, check-skills, work-ledger,
-tradeoff-analysis.
+tradeoff-analysis., skill-sanity (the gate for one skill), skill-spam

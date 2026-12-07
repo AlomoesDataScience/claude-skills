@@ -486,5 +486,125 @@
   [
    "redundant-docs"
   ]
+ ],
+ [
+  "check whether this new skill passes a sanity check before I install it",
+  [
+   "skill-sanity"
+  ]
+ ],
+ [
+  "does this number even make sense before I report it",
+  [
+   "sanity-check"
+  ]
+ ],
+ [
+  "write a whole batch of skills to cover the gaps fast",
+  [
+   "skill-spam"
+  ]
+ ],
+ [
+  "the exported skill points at my home folder, make it work for other users",
+  [
+   "skill-portability"
+  ]
+ ],
+ [
+  "commit this work to a wip branch and write the commit message",
+  [
+   "git-hygiene"
+  ]
+ ],
+ [
+  "review the worker's C# diff before we merge it",
+  [
+   "csharp-code-review"
+  ]
+ ],
+ [
+  "the bench crashed with a NullReferenceException, find out why",
+  [
+   "crash-debug"
+  ]
+ ],
+ [
+  "estimate how long the political map job will take",
+  [
+   "task-estimation"
+  ]
+ ],
+ [
+  "pack the v0.4.1 release with checksums and notices and upload it",
+  [
+   "release-checklist"
+  ]
+ ],
+ [
+  "I deleted a file by mistake, can we restore it",
+  [
+   "recovery"
+  ]
+ ],
+ [
+  "make sure no api key or password ends up in the commit",
+  [
+   "secrets-privacy"
+  ]
+ ],
+ [
+  "check the weapons json data file for missing ids and floats",
+  [
+   "json-validation"
+  ]
+ ],
+ [
+  "refactor this method into a helper without changing behaviour",
+  [
+   "safe-refactor"
+  ]
+ ],
+ [
+  "I need to get oriented in this unfamiliar codebase",
+  [
+   "codebase-orientation"
+  ]
+ ],
+ [
+  "I'm getting tired, plan the breaks for the rest of the session",
+  [
+   "break-scheduling"
+  ]
+ ],
+ [
+  "periodic check: am I still doing what the user asked, did I miss something",
+  [
+   "drift-check"
+  ]
+ ],
+ [
+  "our coding standards before I write a new C# feature",
+  [
+   "coding-standards"
+  ]
+ ],
+ [
+  "have we hit this kind of bug before, the same mistake again",
+  [
+   "repeat-bugs"
+  ]
+ ],
+ [
+  "the merge gate script itself broke, how do we contain it and fix the rule",
+  [
+   "standard-failures"
+  ]
+ ],
+ [
+  "is the build faster now, time it before and after properly",
+  [
+   "benchmarking"
+  ]
  ]
 ]

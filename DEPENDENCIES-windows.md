@@ -50,7 +50,7 @@ On Windows:
 | xdotool | AutoHotkey v2 or pywinauto | `winget install AutoHotkey.AutoHotkey` / `pip install pywinauto` | game-ui's input layer must be ported | game-ui, skills-manager |
 | wmctrl, xwininfo, xprop | pywinauto / pygetwindow | `pip install pywinauto pygetwindow` | window finding must be ported | game-ui, obs-record, skills-manager, stream-panel |
 | xinput | AutoHotkey `BlockInput` | with AutoHotkey (needs admin) | locking the user's input (hand-back) | game-ui, skills-manager |
-| Xephyr (bgplay virtual screen) | Windows Sandbox or a Hyper-V VM | Windows Pro: `Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM` | no direct equivalent; play on the main desktop instead | game-ui, skills-manager |
+| Xephyr (bgplay virtual screen) | Windows Sandbox or a Hyper-V VM | Windows Pro: `Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM` | no direct equivalent; play on the main desktop instead | game-ui, skills-manager, worker-management |
 | VirtualGL (vglrun) | not needed | - | games draw on the GPU directly | game-ui, skills-manager |
 
 ## Recording and video
@@ -70,7 +70,7 @@ On Windows:
 | Steam | Steam | `winget install Valve.Steam` | - | game-ui |
 | Lutris + umu-run + Wine/Proton | GOG Galaxy or Playnite | `winget install GOG.Galaxy` / `winget install Playnite.Playnite` | Windows games run natively; install-windows-games is Linux-only | install-windows-games, skills-manager |
 | Firefox | Firefox | `winget install Mozilla.Firefox` | dom6-inspector / dom6-modinspector headless runs | dom6-inspector, dom6-modinspector, skills-manager |
-| .NET SDK 8+ | .NET SDK 8 | `winget install Microsoft.DotNet.SDK.8` | C# projects | skills-manager, worker-merge |
+| .NET SDK 8+ | .NET SDK 8 | `winget install Microsoft.DotNet.SDK.8` | C# projects | skills-manager, worker-management, worker-merge |
 | zenity, notify-send | not needed | - | the Windows build of Sprite Studio has its own launcher | skills-manager, spritestudio |
 
 ## Per game

@@ -12,19 +12,25 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | army-log | generic | Read and log both armies every wargame turn (one CSV per side), then evaluate losses, cohesion, combat power and force ratios with armylog.py. |
 | balance-of-power-method | generic | Crawford's Balance of Power reasoning as our design method: outline every model, few quantities with named causes, pressures not scripts, judge by the record (import = stake x care). |
 | battle-tactics | generic | How Claude plans and fights tactical battles in any wargame: The user's turn method, the planning questions, general principles, per-game notes. |
+| benchmarking | generic | Measure speed and load honestly: a prediction first, one change at a time, nothing else running, cold vs warm, repeated runs, a tool proven on a known change, time and peak memory. |
 | borrow-from-games | generic | Use every learned game as a parts bin for designing ours: a systems taxonomy, borrow.py catalogue and search. |
+| break-scheduling | generic | Plan the user's work blocks and breaks as scheduled work: one kind per block, hard decisions early, questions queued to break points, rotation, long runs started before a break. |
 | chat-review | generic | Review past Claude Code sessions without loading raw transcripts: chatreview.py makes a short digest, then summarise it or mine it for lessons and new skills. |
 | check-skills | generic | Check which skills a task needs and load all that fit, via the hook's hints, checkskills.py and the routing INDEX.md. |
 | checklists | generic | Build checklists kept current: after a task or worker merge, find rows the change completes (files, toggles, features), tick them with date and evidence, list newly unblocked rows; checklist.py scan/t |
 | churn-fix | generic | Find and fix churn in .NET code: churn vs leak vs CPU hotspot, garbage per step, probe by part, kept buffers, same-run check, churnscan.py. |
 | cleanup | generic | Cleanup pipeline: cleanup.py catalogues a folder's clutter (duplicates, installers, archives, caches, temp, empty, loose files) for the user to tick; ticked items move to a reversible holding folder. |
+| codebase-orientation | generic | Get oriented in unfamiliar code cheaply: map folders, build files and entry points, follow one path end to end, note conventions on a code card, then read only what the task needs. |
+| coding-standards | generic | Coding standards in one place: C# for the 4X engine (no floats, determinism, threading, toggles, no side doors) and Python/shell tools (python3 -I, usage docstrings, portable paths, re-run after edit) |
 | combat-models | generic | Combat models for playing and designing games: Hughes' salvo model, Lanchester's laws, Helmbold, with combat.py. |
 | compaction-review | generic | Review right after a context compaction or summary: reload skills, re-read plans and the project doc, read the user's own words (userwords.py, queued messages too), fix gaps, then act. |
 | context-audit | generic | Measure where Claude Code's context and usage go from the session transcripts (ctxaudit.py): requests, context size, compactions, tokens by source. |
 | context-hygiene | generic | Working rules that keep context small: OCR over screenshots, crops, batched calls, capped outputs, sections not whole files. |
 | continuous-improvement | generic | Continual improvement the ISO 9001 way: plan-do-check-act, nonconformities with corrective action and verification, scheduled reviews, and re-checking old fixes when conditions change. |
 | counterfactual-testing | generic | Prove a simulation is built right with what-if checks: change one cause, name the direction before running, symmetry first, a list per system phrased by mechanism. |
+| crash-debug | generic | Debug a crash or exception in our .NET programs: capture the output, read the stack trace (innermost exception, first frame of ours), reproduce small, hypothesis from the named line. |
 | critique | generic | Critique properly and know when: say plainly when something is a mistake, with evidence, cost and a better option; time it by cost of delay against cost of interrupting. |
+| csharp-code-review | generic | Review checklist for C# changes in our .NET projects: correctness, no floats in sim code, determinism, step order, hot-loop allocations, toggles and guard hashes, as-it-was comments, naming. |
 | data-archival | generic | Archive data so it stays findable and trusted: what to keep, where, a MANIFEST.jsonl with provenance, date, sha256 and why kept, never editing or deleting, indexed for archive-dive. |
 | delegate | generic | Acting as the user's delegate when he hands over control: mission command, self-review checklist, certainty test, decision log, hand-back. |
 | dice-math | generic | Exact dice odds for any game with dice.py: sums, keep-highest, exploding and open-ended dice, re-rolls, opposed rolls, chance to hit a target. |
@@ -33,16 +39,19 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | doc-standards | generic | Documentation standards for this workspace: progressive disclosure, Diataxis kinds, one fact in one place, dates and sources, lifecycle labels, decision records, size budgets, with the docs.py checker |
 | draw-map | generic | Draw a game map as a clean schematic picture (grid, terrain colours, units, arrows) from a text board with drawmap.py. |
 | draw-moves | generic | Draw a movement plan on a game board, all turns in one picture or one per turn, from a plan file with turnplan.py. |
+| drift-check | generic | Periodic drift check: re-read the user's latest words and WORKING.md, list each ask, compare with what I am doing, fix or raise missed and misread asks. |
 | game-database | generic | Build a rank-everything database for any game: every unit, spell or item from the data files, sorted and ranked by purpose. |
 | game-setup | generic | Get a game running properly for Claude (bgplay, Steam launch options, windowed mode, GPU, logs) and parse its UI by hovering every element. |
 | game-sources | generic | Turn a game's manuals and wikis into searchable page-numbered text and list the user's Steam library (steamlib.py). |
 | game-ui | generic | Drive any game or app window on the X11 desktop or the background bgplay screen: shots, clicks, keys, typing, plus Tesseract OCR. |
 | gap-audit | generic | Audit what a model is missing: list what the sources require, map each to code (built, stub, missing, wrong), bound each gap's effect through the identity, rank the queue by distortion. |
 | generalize-learning | generic | When and how to lift a lesson from a game-specific skill into a generic one, and what stays game-specific. |
+| git-hygiene | generic | Git hygiene for our repos: branch rules (wip/<date>-<topic>, version lines like 5.X, never main unreviewed), what to stage, commit message shape, the conditional commit go, pushes and tags. |
 | hand-back | generic | Lock the user's input while Claude drives the virtual screen and hand control back the moment it is done, screen left as he had it. |
 | human-interface | generic | Hand work to a human without overloading either side: answer first, chunks of four, one decision per question with a default, plain words, and guards against LLM fatigue (context overload). |
 | idle-view | generic | Where to leave a game's camera and mouse while Claude is idle so the screen looks natural for viewers and recordings. |
 | install-windows-games | generic | Install Windows games (GOG offline installers, setup.exe) and GOG Linux .sh installers into Lutris, one Wine prefix each (wininstall.py). |
+| json-validation | generic | Validate JSON data files before the engine trusts them: parse, duplicate keys, required fields, integer-only sim values, ranges, ids that resolve, with jsoncheck.py and loud load errors. |
 | lean | generic | Lean thinking for AI work: the eight wastes in AI terms, mura and muri, and the tools (kaizen, five whys, poka-yoke, andon, kanban, value stream). |
 | learn-from-tutorials | generic | Learn any game through its built-in tutorials, lessons and hint modes: play every lesson, read each prompt as a rule, write it down. |
 | learn-to-mod | generic | How Claude learns to mod a game: how mods load, where data lives, the manual's modding chapter, a test mod. |
@@ -71,25 +80,35 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | process-documentation | generic | Document how we work as process cards: trigger, inputs, steps, outputs, owner, records, checks and measures, with dated changes, in .claude/processes/. |
 | process-evaluation | generic | Evaluate how a process turns time into shipped quality: work by priority tier, visible-product rate, lead time, rework, waiting, the bottleneck, from transcripts, git and ledger. |
 | pure-math-model | generic | Explain a simulation as pure math: total = sum of causes, each a product of terms (arrivals, hit chance, kill chance), no numbers; check the sim term by term. |
+| recovery | generic | Backups and restores for the workspace: what git remotes and releases cover and what they miss, the 3-2-1 rule, test restores, recovery from Trash or git. |
 | redundant-docs | generic | Keep answers, decisions and corrections redundant and correct across every related document: copy beside each question, name the master, link the why, check copies agree with redundancy.py. |
+| release-checklist | generic | Ship a build the same way in every project: The user's go, branch and version, clean build, suite once, licence notices, self-contained publish, smoke test, SHA256SUMS, notes, prerelease upload. |
+| repeat-bugs | generic | Our catalogue of repeat bugs (code and process): scope leaks, bypass paths, never-reset state, dead values, hot-loop scans, union-merge resurrection, lock leaks, fixed-but-not-in-effect; each with the |
 | rules-skills | generic | Turn a game's rules into a family of mechanics skills and guides (the method behind the Dominions 6 set). |
+| safe-refactor | generic | Refactor without changing behaviour: guard hashes before and after, small steps, every caller found, old lines kept as 'as it was' comments, refactor and behaviour change in separate commits. |
+| sanity-check | generic | Quick sanity check of any result, number, claim or plan: magnitude, units, bounds, conservation, a known reference, the opposite case, and whether it matches what we saw. |
 | save-scum | generic | Learning-only save and reload around tests to repeat them or undo a bad result. |
 | scouting | generic | Generic scouting for any strategy or tactics game: purposes, fog of war, what to look for, reports, counter-scouting. |
 | screening | generic | Generic screening for any tactics or strategy game: The user's definition, what screens do, placement, when to pull back. |
+| secrets-privacy | generic | Keep secrets and personal details out of code, commits, logs, skills and releases: where keys live, never echo them, scan with secretscan.py, rotate first on a leak. |
 | session-record | generic | Keep a short, checkable session record for a human who cannot read everything: asks verbatim, my interpretation of each, changes by path, the few claims worth checking with one command each, doubts, o |
 | site-rules | generic | What each website we pull from allows bots: robots.txt and bot policy per host, dated copies, sitecheck.py for User-Agent collisions and path verdicts. |
 | skill-adherence | generic | Hold myself to the skills on a schedule: the hook requests an audit every 15 real prompts (skilluse.py); each relevant miss gets a why and fix; the user gets the rate. |
 | skill-debugging | generic | Bug-fix a skill not used as designed: classify the miss (not triggered, not loaded, not followed, wrong result, stale, conflict), find the root cause in the skill or system, then probe solutions. |
 | skill-evaluation | generic | Evaluate whether a skill does what it was made for: triggers right, gets loaded, gets followed, produces the intended result; measured from transcripts (skilluse.py) and scenario tests. |
 | skill-portability | generic | Rules for sharing skills: portable paths, the owner written as 'the user', contact info never exported, author credit only in README and ORIGINS, export gate before any push. |
+| skill-sanity | generic | Sanity-check one skill before installing or after changing it: skillsanity.py for format, body, related links, paths, scripts, portability, overlap and routing, then a by-hand read of claims and quote |
+| skill-spam | generic | Mass-produce skills to cover gaps fast: gap list, route check against existing skills, workers draft into .claude/skill-drafts, skill-sanity gate, install, routing tests, index, export; best practices |
 | skill-sync | generic | Keep skills current with the skills they learn from, and move files in and out of skills (sync.py). |
 | skills-manager | generic | Manage Claude's skills: route a task to skills, list, check budgets, make, import, disable, and generate the routing INDEX.md (skills.py). |
 | solutions-probe | generic | Probe solutions before fixing: for a problem with a known cause, list three or more fixes with mechanism, cost, risk, cheap test and Fails-when; rank by expected value; test the decisive one first. |
 | solve-once | generic | Fix problems from the source, once: read all the logic in order, check it, then test only written hypotheses drawn from specific lines, not run-and-patch loops. |
 | source-triage | generic | Sort which of a game's documents are worth reading and in what order when a pile is dropped. |
 | soviet-doctrine | generic | The Soviet school of operations and tactics for games (FM 100-2-1 and a CIA report): echelons, deep battle, norms. |
+| standard-failures | generic | When a standard breaks (a skill, rule, template, tool or check fails, is skipped or is wrong): contain the damage, fix the instance, fix the standard at its cause, verify, improve the set. |
 | stream-panel | generic | A side window for recordings and streams: tracker on top (game, status, goals) and Claude's live log below. |
 | summarize-logic | generic | Write down what a text actually says, line by line and in order (code, a paper, a rules document), before judging or changing it. |
+| task-estimation | generic | Estimate how long a task will take (wall time, tokens, the user's minutes) as a range from past similar jobs, record it as a prediction, score it after. |
 | tell-where | generic | Tell the human where every written file lives: replies that wrote files end with a 'Where it is' block of clickable paths with one-line summaries; each multi-file effort gets a visible index. |
 | templates | generic | Saved text templates as one short command (tpl): run a long shell command, print a text block, or insert lines at anchors in several files, {{var}} filled per call, every expansion logged. |
 | thought-experiment | generic | Find logical bugs before running anything: walk a skill, rule or design through concrete scenarios (normal, edge, conflict, adversarial, ignored, scale), trace each step, record contradictions and gap |
