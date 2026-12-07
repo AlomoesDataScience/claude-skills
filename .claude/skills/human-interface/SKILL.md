@@ -33,6 +33,10 @@ understandable." Background: memory the user-is-human (one track at a time; meta
 5. **Show evidence, not volume:** a path and line, a number and its source; never a wall of logs.
 6. **Say what changed for them:** what they must do, if anything, and the next command.
 
+7. **Summarise in chat everything written to files** (the user 2026-12-06, rule: "your responses in chat include summaries of what you
+   write to cut down on documentation reading, because I can write way faster than I can read"): each file written or changed
+   gets one to three lines in the reply saying what it now says, so the file is for reference, not required reading.
+
 ## Guarding against LLM fatigue (mine and workers')
 1. Keep the working context small (context-hygiene): capped outputs, sections not whole files, batch calls.
 2. Put the rules that matter where they are re-read: skills loaded per step, WORKING.md, the hook's reminders; never rely on an

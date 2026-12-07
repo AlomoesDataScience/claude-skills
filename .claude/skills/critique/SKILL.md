@@ -26,6 +26,10 @@ mutual-mistakes): both sides err; hold each other accountable, plainly.
 - the human asked for critique -> now, fully, ranked by cost.
 Never hold back a costly critique because the human seems pleased, busy or certain; never invent one to look balanced.
 
+## Suggesting better practice to the human (the user 2026-12-06: "You can suggest better practices, like having me stop typing and such.")
+Process suggestions to the user himself are welcome: pausing a burst, batching asks, reading only the trust surface. Give the reason
+and the cost of not doing it, the same way as any critique; he decides.
+
 ## Check the frame first (2026-12-06 lesson)
 Before critiquing a process, name what kind of activity it is. I critiqued the user's kaizen event as if it were production ("stop
 the asks"); it was a work cell redesign, where the asks are the work. The user: "If I listen to you right now, you will not optimally

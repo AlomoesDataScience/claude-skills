@@ -94,6 +94,7 @@ others were built for one game or one shelf (folder shown) and work as knowledge
 | unit-combat-math | generic | Unit-versus-unit combat math for any game: hit chance, damage after armour, rounds to kill, both ways. |
 | unload | generic | Unload context: write a hand-off file, then clear or compact; find old context again with recall. |
 | video-watch | generic | Read and watch local video files with video.py: info, transcript, frames at chosen times. |
+| vocabulary | generic | Our vocabulary of niche and borrowed terms (lean, quality, AI behaviour, coinages) in terms.md: one line each with plain meaning, source and our use. |
 | waiting-checklist | generic | Make a checklist document for work parked until something happens (game free, the user's go, a file). |
 | war-concepts | generic | Glossary of war concepts for games, triaged from Wikipedia's war index into what matters for play and design. |
 | war-language | generic | Translate a game's situation up into military terms (METT-TC, SALUTE, mission, intent), reason there, and back down into orders. |
