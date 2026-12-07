@@ -30,7 +30,11 @@ understandable." Background: memory the user-is-human (one track at a time; meta
    numbers with units and what they mean.
 4. **Question budget** (the user 2026-12-06: "you also send me to do a lot of question answering that is really hard for me and creates a
    lot of undue fatigue"): at most 3 questions per stop, each answerable in one word, each with my default and what I do if no
-   answer comes. Anything I can decide myself, I decide and log.
+   answer comes. Anything I can decide myself, I decide and log. Each question block opens with a 2-3 line context summary
+   (the user 2026-12-06: "a small context summary with questions is probably a process improvement"). A default never overrides a
+   standing "needs the user's go" rule (spawning workers, commits, pushes, web calls): unanswered means not yet.
+8. **Open what the user must read** with `scripts/opendoc.py PATH...` (the user 2026-12-06: "Yes, but mind I can read and review multiple
+   documents, and we'll test how many documents is too many"). Each open is logged (`opendoc.py --log`); the log is that test.
 4a. **Decisions are separate and labelled:** one decision per question, options with a recommended default, the cost of each, and
    what I do if no answer comes (the user-review-flow: labelled blocks, critical ones in their own file).
 5. **Show evidence, not volume:** a path and line, a number and its source; never a wall of logs.
